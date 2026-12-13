@@ -5,7 +5,6 @@
 <meta name="theme-color" content="#101114"><title>MARBELLA WAiNK</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#120a20">
-<link rel="manifest" href="manifest.webmanifest">
 <style>
 :root{--bg:#0d0e11;--panel:#17191e;--muted:#9da3ad;--red:#ef3340;--line:#292c33}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f4f5f7;font:15px system-ui,Arial}
@@ -74,6 +73,6 @@ document.getElementById("search").oninput=render;document.getElementById("type")
 document.getElementById("addCustom").onclick=()=>{let name=document.getElementById("customName").value.trim(),file=document.getElementById("customPhoto").files[0];if(!name){alert("Escribe marca y modelo");return}let parts=name.split(" ");let x={id:Date.now(),brand:parts.shift(),model:parts.join(" ")||"Modelo",type:document.getElementById("customType").value,status:"Visto",photo:""};data.items.push(x);if(file)readPhoto(file,x.id);else{data.xp+=10;save()}document.getElementById("customName").value=""};
 document.getElementById("export").onclick=()=>{let a=document.createElement("a"),u=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:"application/json"}));a.href=u;a.download="marbella-waink-backup.json";a.click();URL.revokeObjectURL(u)};
 document.getElementById("importFile").onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!d.items||!Array.isArray(d.items))throw 0;data=d;save();alert("Copia restaurada")}catch{alert("Archivo no válido")}};r.readAsText(f)};
-if("serviceWorker"in navigator)navigator.serviceWorker.register("./sw.js").catch(()=>{});
+if("serviceWorker"in navigator)navigator.serviceWorker.register("./service-worker.js").catch(()=>{});
 render();
 </script></body></html>
