@@ -22,6 +22,7 @@ button.active,.primary{background:var(--red)}input,select{background:#101216;bor
 h2{font-size:18px;margin:18px 0 10px}.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}
 small{font-size:12px}.mission{padding:12px 0;border-bottom:1px solid var(--line)}.pill{font-size:11px;color:#ff8b92;border:1px solid #71323a;border-radius:20px;padding:4px 8px}
 footer{text-align:center;color:var(--muted);padding:30px 12px;font-size:12px}
+.medal{font-size:54px;text-align:center}.rank{text-align:center}.rank b{font-size:20px}.chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.chip{font-size:11px;border:1px solid var(--line);border-radius:20px;padding:3px 8px;color:var(--muted)}.chip.on{color:#ffd166;border-color:#ffd166}#overlay{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;place-items:center;z-index:50;padding:18px}#overlay img{max-width:100%;max-height:85vh;border-radius:12px}#overlay p{color:white;text-align:center}.subtabs{display:flex;gap:7px;margin:10px 0;overflow:auto}
 </style></head>
 <body>
 <header><div class="brand">WAiNK<span>ea</span></div><div class="tag">TU MUNDO. TU GARAJE. TU COLECCIÓN.</div></header>
@@ -38,13 +39,13 @@ footer{text-align:center;color:var(--muted);padding:30px 12px;font-size:12px}
 <div class="row"><input id="search" placeholder="Buscar marca o modelo…"><select id="type"><option value="">Todos</option><option>Coche</option><option>Moto</option></select></div>
 <div id="vehicles" class="grid"></div>
 </section>
-<section id="garage" class="hidden"><h2>Mi garaje</h2><p class="muted">Tus vehículos vistos, fotografiados y soñados.</p><div id="garageList" class="grid"></div></section>
+<section id="garage" class="hidden"><h2>Mi garaje</h2><p class="muted">Tu vitrina: coleccionados, propios, conducidos y deseados.</p><div class="subtabs"><button class="active" data-g="all">Vehículos</button><button data-g="Propio">Propios</button><button data-g="Conducido">Conducidos</button><button data-g="fav">Favoritos ★</button><button data-g="Deseado">Lista de deseos</button></div><div id="garageList" class="grid"></div></section>
 <section id="missions" class="hidden"><h2>Misiones y recompensas</h2><div id="missionList" class="panel"></div></section>
 <section id="profile" class="hidden">
-<h2>Tu perfil</h2><div class="panel"><p>Progreso al siguiente nivel</p><div class="bar"><i id="progress"></i></div><p id="progressText" class="muted"></p><button id="export">Exportar copia de seguridad</button><label class="btn" for="importFile">Importar copia</label><input id="importFile" type="file" accept="application/json"></div>
+<h2>Tu perfil</h2><div class="panel rank"><div class="medal" id="medal">🥉</div><b id="rankName">Coleccionista novel</b><p class="muted" id="rankInfo"></p><button class="primary" id="shareMedal">Compartir mi medalla</button></div><h2>Mis coches propios</h2><div id="ownList" class="grid"></div><div class="panel"><p>Progreso al siguiente nivel</p><div class="bar"><i id="progress"></i></div><p id="progressText" class="muted"></p><button id="export">Exportar copia de seguridad</button><label class="btn" for="importFile">Importar copia</label><input id="importFile" type="file" accept="application/json"><button id="reset">Reiniciar progreso</button></div>
 <h2>Añadir avistamiento</h2><div class="panel"><input id="customName" placeholder="Marca y modelo"><select id="customType"><option>Coche</option><option>Moto</option></select><input id="customPhoto" type="file" accept="image/*" capture="environment"><button class="primary" id="addCustom">Guardar vehículo fotografiado</button><p class="muted">La foto se guarda en este dispositivo. Evita fotografiar personas o matrículas identificables sin permiso.</p></div>
 </section>
-<footer>La grandeza nace de pequeños comienzos. · Prototipo local v0.2</footer>
+<footer>La grandeza nace de pequeños comienzos. · WAiNKea v0.3</footer><div id="overlay" onclick="this.style.display='none'"><div><img id="overlayImg"><p id="overlayTxt"></p><p class="muted">Toca para cerrar</p></div></div>
 </main>
 <script>
 const seed=[
@@ -54,13 +55,23 @@ let data=JSON.parse(localStorage.wainkData||"null")||{items:seed,xp:0,claimed:[]
 const missions=[["Primer avistamiento","Registra tu primer vehículo",30,d=>d.items.some(x=>x.status)],["Ojo de halcón","Registra 5 vehículos",75,d=>d.items.filter(x=>x.status).length>=5],["Cazador de motos","Registra 2 motos",80,d=>d.items.filter(x=>x.type==="Moto"&&x.status).length>=2],["Tu primer recuerdo","Añade una foto",100,d=>d.items.some(x=>x.photo)],["Coleccionista","Registra 10 vehículos",180,d=>d.items.filter(x=>x.status).length>=10]];
 function save(){localStorage.wainkData=JSON.stringify(data);render()}
 function level(){return Math.floor(data.xp/250)+1}
-function card(x){return `<article class="vehicle">${x.photo?`<img class="photo" src="${x.photo}">`:`<div class="photo" style="display:grid;place-items:center;font-size:42px"> ${x.type==="Moto"?"🏍️":"🚘"} </div>`}<h3>${x.brand} ${x.model}</h3><p>${x.type} · ${x.status||"Sin descubrir"}</p><div class="actions"><button onclick="setStatus(${x.id},'Visto')">Visto</button><button onclick="setStatus(${x.id},'Deseado')">Lo quiero</button><button onclick="setStatus(${x.id},'Propio')">Lo tengo</button><button onclick="photoFor(${x.id})">📷 Foto</button></div></article>`}
+const ranks=[[50,"Mito WAiNKea","👑"],[40,"Leyenda de la calle","🏆"],[30,"Coleccionista pro","🥇"],[20,"Cazador experto","🥈"],[10,"Aficionado","🎖️"],[0,"Coleccionista novel","🥉"]];
+function rank(){let l=level();return ranks.find(r=>l>=r[0])}
+function card(x){let chips=[x.status?`<span class="chip on">${x.status}</span>`:"",x.driven?'<span class="chip on">Conducido</span>':"",x.fav?'<span class="chip on">★ Favorito</span>':""].join("");
+return `<article class="vehicle">${x.photo?`<img class="photo" src="${x.photo}" onclick="viewPhoto(${x.id})">`:`<div class="photo" style="display:grid;place-items:center;font-size:42px">${x.type==="Moto"?"🏍️":"🚘"}</div>`}<h3>${x.brand} ${x.model}</h3><p>${x.type} · ${x.status||"Sin descubrir"}</p><div class="chips">${chips}</div><div class="actions"><button onclick="setStatus(${x.id},'Visto')">Visto</button><button onclick="setStatus(${x.id},'Deseado')">Lo quiero</button><button onclick="setStatus(${x.id},'Propio')">Es mío</button><button onclick="toggleDriven(${x.id})">Lo conduje</button><button onclick="toggleFav(${x.id})">★</button><button onclick="photoFor(${x.id})">📷 Foto</button></div></article>`}
+window.viewPhoto=id=>{let x=data.items.find(x=>x.id===id);if(!x||!x.photo)return;document.getElementById("overlayImg").src=x.photo;document.getElementById("overlayTxt").textContent=x.brand+" "+x.model+" · tu foto";document.getElementById("overlay").style.display="grid"};
+window.toggleFav=id=>{let x=data.items.find(x=>x.id===id);x.fav=!x.fav;save()};
+window.toggleDriven=id=>{let x=data.items.find(x=>x.id===id);if(!x.driven){x.driven=true;data.xp+=15;if(!x.status)x.status="Visto"}else x.driven=false;save()};
+let garageFilter="all";
 function render(){
 document.getElementById("count").textContent=data.items.filter(x=>x.status).length;
 document.getElementById("xp").textContent=data.xp;document.getElementById("level").textContent=level();
 const q=document.getElementById("search").value.toLowerCase(),t=document.getElementById("type").value;
 document.getElementById("vehicles").innerHTML=data.items.filter(x=>(x.brand+" "+x.model).toLowerCase().includes(q)&&(!t||x.type===t)).map(card).join("");
-document.getElementById("garageList").innerHTML=data.items.filter(x=>x.status).map(card).join("")||"<p class='muted'>Tu garaje está vacío. Empieza descubriendo vehículos.</p>";
+let gf=data.items.filter(x=>garageFilter==="all"?x.status:garageFilter==="fav"?x.fav:garageFilter==="Conducido"?x.driven:x.status===garageFilter);
+document.getElementById("garageList").innerHTML=gf.map(card).join("")||"<p class='muted'>Nada por aquí todavía. Empieza descubriendo vehículos.</p>";
+document.getElementById("ownList").innerHTML=data.items.filter(x=>x.status==="Propio").map(card).join("")||"<p class='muted'>Marca «Es mío» en tus vehículos reales y aparecerán aquí.</p>";
+let rk=rank();document.getElementById("medal").textContent=rk[2];document.getElementById("rankName").textContent=rk[1];document.getElementById("rankInfo").textContent="Nivel "+level()+" · "+data.xp+" XP · "+data.items.filter(x=>x.status).length+" vehículos en tu garaje";
 let done=0;document.getElementById("missionList").innerHTML=missions.map((m,i)=>{let ok=m[3](data),claimed=data.claimed.includes(i);if(ok)done++;return `<div class="mission"><b>${m[0]}</b> <span class="pill">${m[2]} XP</span><p class="muted">${m[1]}</p>${claimed?"<small>Recompensa cobrada ✓</small>":ok?`<button class="primary" onclick="claim(${i})">Cobrar recompensa</button>`:"<small>En progreso</small>"}</div>`}).join("");
 let p=data.xp%250;document.getElementById("progress").style.width=(p/2.5)+"%";document.getElementById("progressText").textContent=`${p}/250 XP para el siguiente nivel · ${done}/${missions.length} misiones completadas`;
 }
@@ -71,8 +82,12 @@ function readPhoto(file,id){if(!file)return;let r=new FileReader();r.onload=()=>
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));b.classList.add("active");["catalog","garage","missions","profile"].forEach(id=>document.getElementById(id).classList.toggle("hidden",id!==b.dataset.tab))});
 document.getElementById("search").oninput=render;document.getElementById("type").onchange=render;
 document.getElementById("addCustom").onclick=()=>{let name=document.getElementById("customName").value.trim(),file=document.getElementById("customPhoto").files[0];if(!name){alert("Escribe marca y modelo");return}let parts=name.split(" ");let x={id:Date.now(),brand:parts.shift(),model:parts.join(" ")||"Modelo",type:document.getElementById("customType").value,status:"Visto",photo:""};data.items.push(x);if(file)readPhoto(file,x.id);else{data.xp+=10;save()}document.getElementById("customName").value=""};
-document.getElementById("export").onclick=()=>{let a=document.createElement("a"),u=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:"application/json"}));a.href=u;a.download="marbella-waink-backup.json";a.click();URL.revokeObjectURL(u)};
+document.getElementById("export").onclick=()=>{let a=document.createElement("a"),u=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:"application/json"}));a.href=u;a.download="wainkea-backup.json";a.click();URL.revokeObjectURL(u)};
 document.getElementById("importFile").onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!d.items||!Array.isArray(d.items))throw 0;data=d;save();alert("Copia restaurada")}catch{alert("Archivo no válido")}};r.readAsText(f)};
 if("serviceWorker"in navigator)navigator.serviceWorker.register("./service-worker.js").catch(()=>{});
+document.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-g]").forEach(x=>x.classList.remove("active"));b.classList.add("active");garageFilter=b.dataset.g;render()});
+document.getElementById("reset").onclick=()=>{if(confirm("¿Reiniciar todo tu progreso?")){localStorage.removeItem("wainkData");location.reload()}};
+document.getElementById("shareMedal").onclick=async()=>{let rk=rank(),c=document.createElement("canvas");c.width=1080;c.height=1080;let g=c.getContext("2d");let gr=g.createLinearGradient(0,0,1080,1080);gr.addColorStop(0,"#2d8cff");gr.addColorStop(.5,"#9646ff");gr.addColorStop(1,"#ff50aa");g.fillStyle="#120a20";g.fillRect(0,0,1080,1080);g.fillStyle=gr;g.beginPath();g.arc(540,400,230,0,7);g.fill();g.font="220px system-ui";g.textAlign="center";g.fillText(rk[2],540,480);g.fillStyle="white";g.font="bold 72px system-ui";g.fillText(rk[1],540,760);g.font="48px system-ui";g.fillText("Nivel "+level()+" · "+data.xp+" XP",540,840);g.font="bold 56px system-ui";g.fillText("WAiNKea 🌼",540,960);c.toBlob(async b=>{let f=new File([b],"wainkea-medalla.png",{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:"Mi medalla WAiNKea",text:"Soy "+rk[1]+" en WAiNKea 🌼"})}catch(e){}}else{let a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="wainkea-medalla.png";a.click()}})};
+
 render();
 </script></body></html>
