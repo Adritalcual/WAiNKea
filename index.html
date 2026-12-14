@@ -7,22 +7,22 @@
 <meta name="theme-color" content="#120a20">
 <style>
 :root{--bg:#07080d;--panel:#10131d;--muted:#9db4d0;--red:#ff2e63;--blue:#00a3ff;--line:#232a3d;--grad:linear-gradient(90deg,#00d4ff,#9646ff,#ff50aa)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f4f5f7;font:15px system-ui,Arial}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 500px at 85% -10%,rgba(255,80,170,.20),transparent 60%),radial-gradient(800px 500px at -10% 0%,rgba(0,163,255,.22),transparent 60%),var(--bg);color:#f4f5f7;font:15px system-ui,Arial}
 header{padding:22px 18px 16px;background:linear-gradient(135deg,#0a1a33,#1c0f33 55%,#330f2b);border-bottom:2px solid transparent;border-image:var(--grad) 1}
 .brand{font-weight:900;letter-spacing:2px;font-size:21px}.brand span{color:#ff2e4d;text-shadow:0 0 14px rgba(255,46,77,.65)}.tag{color:var(--muted);font-size:12px;margin-top:4px}
 main{max-width:900px;margin:auto;padding:16px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
-.stat,.panel,.vehicle{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:13px}
-.stat b{font-size:22px;display:block}.stat small,.muted{color:var(--muted)}
+.stat,.panel,.vehicle{background:linear-gradient(160deg,rgba(255,255,255,.05),transparent 45%),var(--panel);border:1px solid var(--line);border-radius:16px;padding:13px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.stat b{font-size:24px;display:block;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}.stat small,.muted{color:var(--muted)}
 nav{display:flex;gap:7px;overflow:auto;margin:17px 0}
 button,.btn{border:0;border-radius:9px;padding:10px 13px;background:#292c33;color:white;font-weight:650;cursor:pointer}
-button.active,.primary{background:var(--blue)}input,select{background:#101216;border:1px solid var(--line);border-radius:9px;padding:11px;color:white;width:100%;margin:5px 0}
+button.active{background:var(--grad);color:white}.primary{background:#ff2e4d;box-shadow:0 0 16px rgba(255,46,77,.45)}input,select{background:#101216;border:1px solid var(--line);border-radius:9px;padding:11px;color:white;width:100%;margin:5px 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.vehicle h3{margin:7px 0 3px}.vehicle p{margin:3px 0;color:var(--muted);font-size:13px}
 .vehicle .actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.vehicle button{font-size:12px;padding:8px}
 .photo{width:100%;height:125px;object-fit:cover;border-radius:9px;background:#252830}.hidden{display:none}.bar{height:8px;background:#30333a;border-radius:10px;overflow:hidden}.bar i{display:block;height:100%;background:var(--grad)}
 h2{font-size:18px;margin:18px 0 10px}.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}
 small{font-size:12px}.mission{padding:12px 0;border-bottom:1px solid var(--line)}.pill{font-size:11px;color:#ff8b92;border:1px solid #71323a;border-radius:20px;padding:4px 8px}
 footer{text-align:center;color:var(--muted);padding:30px 12px;font-size:12px}
-.medal{text-align:center}.medal svg{width:128px;height:128px}.rank{text-align:center}.rank b{font-size:20px}.chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.chip{font-size:11px;border:1px solid var(--line);border-radius:20px;padding:3px 8px;color:var(--muted)}.chip.on{color:#ffd166;border-color:#ffd166}#overlay{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;place-items:center;z-index:50;padding:18px}#overlay img{max-width:100%;max-height:85vh;border-radius:12px}#overlay p{color:white;text-align:center}.subtabs{display:flex;gap:7px;margin:10px 0;overflow:auto}.sil{display:grid;place-items:center;font-size:52px;background:radial-gradient(circle at 50% 35%,#1d2742,#0a0d16);color:#000}.sil span{filter:brightness(0) opacity(.75)}.sil small{font-size:11px;color:var(--muted);letter-spacing:2px}
+.medal{text-align:center}.medal svg{width:128px;height:128px}.rank{text-align:center}.rank b{font-size:20px}.chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.chip{font-size:11px;border:1px solid var(--line);border-radius:20px;padding:3px 8px;color:var(--muted)}.chip.on{color:#ffd166;border-color:#ffd166}#overlay{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;place-items:center;z-index:50;padding:18px}#overlay img{max-width:100%;max-height:85vh;border-radius:12px}#overlay p{color:white;text-align:center}.subtabs{display:flex;gap:7px;margin:10px 0;overflow:auto}.sil{display:grid;place-items:center;font-size:52px;background:radial-gradient(circle at 50% 30%,rgba(0,212,255,.25),transparent 55%),radial-gradient(circle at 80% 90%,rgba(255,80,170,.25),transparent 55%),#0a0d16;color:#000;border:1px solid rgba(150,70,255,.45)}.sil span{filter:brightness(0) opacity(.75)}.sil small{font-size:11px;color:var(--muted);letter-spacing:2px}
 </style></head>
 <body>
 <header><div class="brand">WAiNK<span>ea</span></div><div class="tag">TU MUNDO. TU GARAJE. TU COLECCIÓN.</div></header>
@@ -45,7 +45,7 @@ footer{text-align:center;color:var(--muted);padding:30px 12px;font-size:12px}
 <h2>Tu perfil</h2><div class="panel rank"><div class="medal" id="medal">🥉</div><b id="rankName">Coleccionista novel</b><p class="muted" id="rankInfo"></p><button class="primary" id="shareMedal">Compartir mi medalla</button></div><h2>Mis coches propios</h2><div id="ownList" class="grid"></div><div class="panel"><p>Progreso al siguiente nivel</p><div class="bar"><i id="progress"></i></div><p id="progressText" class="muted"></p><button id="export">Exportar copia de seguridad</button><label class="btn" for="importFile">Importar copia</label><input id="importFile" type="file" accept="application/json"><button id="reset">Reiniciar progreso</button></div>
 <h2>Añadir avistamiento</h2><div class="panel"><input id="customName" placeholder="Marca y modelo"><select id="customType"><option>Coche</option><option>Moto</option></select><input id="customPhoto" type="file" accept="image/*" capture="environment"><button class="primary" id="addCustom">Guardar vehículo fotografiado</button><p class="muted">La foto se guarda en este dispositivo. Evita fotografiar personas o matrículas identificables sin permiso.</p></div>
 </section>
-<footer>La grandeza nace de pequeños comienzos. · WAiNKea v0.5</footer><div id="overlay" onclick="this.style.display='none'"><div><img id="overlayImg"><p id="overlayTxt"></p><p class="muted">Toca para cerrar</p></div></div>
+<footer>La grandeza nace de pequeños comienzos. · WAiNKea v0.6</footer><div id="overlay" onclick="this.style.display='none'"><div><img id="overlayImg"><p id="overlayTxt"></p><p class="muted">Toca para cerrar</p></div></div>
 </main>
 <script>
 const seed=[
