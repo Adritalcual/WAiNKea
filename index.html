@@ -67,12 +67,12 @@ const missions=[
 function missionKey(m){return m.id+"-"+(m.period==="Diaria"?todayKey():weekKey())}
 function save(){localStorage.wainkData=JSON.stringify(data);render()}
 function level(){return Math.floor(data.xp/250)+1}
-const ranks=[[50,"Mito WAiNKea","👑"],[40,"Leyenda de la calle","🏆"],[30,"Coleccionista pro","🥇"],[20,"Cazador experto","🥈"],[10,"Aficionado","🎖️"],[0,"Coleccionista novel","🥉"]];
+const ranks=[[60,"Mito WAiNKea","💎"],[50,"Maestro cazador","🟢"],[40,"Leyenda de la calle","🔴"],[30,"Coleccionista pro","🏆"],[20,"Cazador experto","🥇"],[10,"Aficionado","🥈"],[0,"Coleccionista novel","🥉"]];
 function rank(){let l=level();return ranks.find(r=>l>=r[0])}
-function medalSVG(){let l=level(),tier=l>=50?5:l>=40?4:l>=30?3:l>=20?2:l>=10?1:0;
-let cols=[["#e09a52","#8a4f16"],["#eef2f8","#93a5bd"],["#ffd94d","#c98a12"],["#f4f7ff","#7f9cc4"],["#2ee6a8","#07875c"],["#aef3ff","#2bb3e6"]][tier];
-let names=["Bronce","Plata","Oro","Platino","Esmeralda","Diamante"];
-let spark=tier>=4?'<text x="92" y="52" font-size="22">✨</text><text x="14" y="66" font-size="16">✨</text>':"";
+function medalSVG(){let l=level(),tier=l>=60?6:l>=50?5:l>=40?4:l>=30?3:l>=20?2:l>=10?1:0;
+let cols=[["#e09a52","#8a4f16"],["#eef2f8","#93a5bd"],["#ffd94d","#c98a12"],["#f4f7ff","#7f9cc4"],["#ff4d6d","#a4133c"],["#2ee6a8","#07875c"],["#aef3ff","#2bb3e6"]][tier];
+let names=["Bronce","Plata","Oro","Platino","Rubí","Esmeralda","Diamante"];
+let spark=tier>=5?'<text x="92" y="52" font-size="22">✨</text><text x="14" y="66" font-size="16">✨</text>':"";
 let flames=tier===3?'<text x="60" y="30" font-size="24" text-anchor="middle">🔥</text>':"";
 return `<svg viewBox="0 0 120 120" style="filter:drop-shadow(0 0 ${5+tier*4}px ${cols[0]})"><defs><radialGradient id="mg" cx="35%" cy="30%"><stop offset="0%" stop-color="#ffffff"/><stop offset="35%" stop-color="${cols[0]}"/><stop offset="100%" stop-color="${cols[1]}"/></radialGradient></defs><path d="M42 4 L60 32 L78 4 L94 4 L68 42 L52 42 L26 4 Z" fill="#00a3ff"/><path d="M52 4 L60 18 L68 4 L78 4 L60 32 L42 4 Z" fill="#ff2e4d"/>${flames}${spark}<circle cx="60" cy="78" r="35" fill="url(#mg)" stroke="${cols[1]}" stroke-width="4"/><circle cx="60" cy="78" r="27" fill="none" stroke="rgba(255,255,255,.65)" stroke-width="2"/><ellipse cx="46" cy="60" rx="16" ry="8" fill="rgba(255,255,255,.55)" transform="rotate(-25 46 60)"/><text x="60" y="94" font-size="42" font-weight="900" text-anchor="middle" fill="#17120c" font-family="system-ui">W</text><title>Medalla de ${names[tier]}</title></svg>`}
 function card(x){let chips=[x.status?`<span class="chip on">${x.status}</span>`:"",x.driven?'<span class="chip on">Conducido</span>':"",x.fav?'<span class="chip on">★ Favorito</span>':""].join("");
