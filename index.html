@@ -201,6 +201,7 @@ body[data-theme="blanco"] button.active,body[data-theme="blanco"] .primary{box-s
 .sil small{color:#d7d9e2}
 body[data-theme="blanco"] .vehicle,body[data-theme="blanco"] .stat,body[data-theme="blanco"] .panel{background:radial-gradient(120% 90% at 15% 0%,rgba(0,140,255,.12),transparent 55%),radial-gradient(120% 90% at 90% 100%,rgba(255,255,255,.14),transparent 55%),linear-gradient(180deg,#15151d,#0c0c12)!important}
 body[data-theme="blanco"] .sil{border-color:rgba(255,255,255,.55)}
+.cloudStatus{min-height:20px}.rankingRow{display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.rankingRow:last-child{border-bottom:0}.rankingPos{font-weight:900;color:var(--accent)}.rankingMeta{color:var(--muted);font-size:13px}
 </style></head>
 <body>
 <header><div class="brand">WiNK<span>ea</span></div><div class="tag">TU MUNDO. TU GARAJE. TU COLECCIÓN.</div></header>
@@ -221,7 +222,7 @@ body[data-theme="blanco"] .sil{border-color:rgba(255,255,255,.55)}
 <section id="garage" class="hidden"><h2>Mi garaje</h2><p class="muted">Tu vitrina: coleccionados, propios, conducidos y deseados.</p><div class="subtabs"><button class="active" data-g="all">Vehículos</button><button data-g="familias">Familias</button><button data-g="Propio">Propios</button><button data-g="Conducido">Conducidos</button><button data-g="fav">Favoritos ★</button><button data-g="Deseado">Lista de deseos</button></div><div id="garageList" class="grid"></div></section>
 <section id="missions" class="hidden"><h2>Misiones y recompensas</h2><div id="missionList" class="panel"></div></section>
 <section id="profile" class="hidden">
-<h2>Tu perfil</h2><div class="panel rank"><img id="avatarImg" class="avatar" alt=""><img id="avatarEmoji" class="avatar" src="icon-512-v6.png" alt="WiNKea"><b id="profileName" style="font-size:22px">Cazador WiNKea</b><input id="nickInput" placeholder="Tu nombre o apodo"><div class="row"><button class="primary" id="saveNick">Guardar apodo</button><label class="btn" for="avatarFile">📷 Foto de perfil</label></div><input id="avatarFile" type="file" accept="image/*" class="hidden"></div><div class="panel rank"><div class="medal" id="medal">🥉</div><b id="rankName">Coleccionista novel</b><p class="muted" id="rankInfo"></p><button class="primary" id="shareMedal">Compartir mi medalla</button></div><h2>Mis coches propios</h2><div id="ownList" class="grid"></div><div class="panel"><p>Progreso al siguiente nivel</p><div class="bar"><i id="progress"></i></div><p id="progressText" class="muted"></p><button id="export">Exportar copia de seguridad</button><label class="btn" for="importFile">Importar copia</label><input id="importFile" type="file" accept="application/json"><button id="reset">Reiniciar progreso</button></div>
+<h2>Tu perfil</h2><div class="panel rank"><img id="avatarImg" class="avatar" alt=""><img id="avatarEmoji" class="avatar" src="icon-512-v6.png" alt="WiNKea"><b id="profileName" style="font-size:22px">Cazador WiNKea</b><input id="nickInput" placeholder="Tu nombre o apodo"><div class="row"><button class="primary" id="saveNick">Guardar apodo</button><label class="btn" for="avatarFile">📷 Foto de perfil</label></div><input id="avatarFile" type="file" accept="image/*" class="hidden"></div><div class="panel rank"><div class="medal" id="medal">🥉</div><b id="rankName">Coleccionista novel</b><p class="muted" id="rankInfo"></p><button class="primary" id="shareMedal">Compartir mi medalla</button></div><h2 id="cloudTitle">Cuenta y nube</h2><div class="panel" id="cloudPanel"><p class="muted" id="cloudIntro">Opcional: guarda tu garaje y entra en el ranking. Sin cuenta, WiNKea sigue igual en este móvil. Las fotos aún no se suben.</p><div id="cloudAuth"><input id="cloudEmail" type="email" autocomplete="email" placeholder="Correo"><input id="cloudPassword" type="password" autocomplete="current-password" placeholder="Contraseña"><input id="cloudNickname" maxlength="30" placeholder="Apodo para el ranking"><div class="row"><button class="primary" id="cloudLogin">Entrar</button><button id="cloudSignup">Crear cuenta</button></div></div><div id="cloudSession" class="hidden"><p id="cloudUser"></p><div class="row"><button class="primary" id="cloudSync">Sincronizar ahora</button><button id="cloudLogout">Cerrar sesión</button></div></div><p class="muted cloudStatus" id="cloudStatus" role="status"></p></div><h2 id="rankingTitle">Ranking WiNKea</h2><div class="panel"><div id="rankingList"><p class="muted" id="rankingEmpty">Abre Perfil para cargar el ranking.</p></div><button id="rankingRefresh" style="margin-top:10px">Actualizar ranking</button></div><h2>Mis coches propios</h2><div id="ownList" class="grid"></div><div class="panel"><p>Progreso al siguiente nivel</p><div class="bar"><i id="progress"></i></div><p id="progressText" class="muted"></p><button id="export">Exportar copia de seguridad</button><label class="btn" for="importFile">Importar copia</label><input id="importFile" type="file" accept="application/json"><button id="reset">Reiniciar progreso</button></div>
 <h2>Añadir avistamiento</h2><div class="panel"><input id="customName" placeholder="Marca y modelo"><select id="customType"><option>Coche</option><option>Moto</option></select><input id="customPhoto" type="file" accept="image/*" capture="environment"><button class="primary" id="addCustom">Guardar vehículo fotografiado</button><p class="muted">La foto se guarda en este dispositivo. Evita fotografiar personas o matrículas identificables sin permiso.</p></div>
 <h2>Tu colección por tipo</h2><div id="catProgress" class="panel"></div>
 </section>
@@ -231,7 +232,7 @@ body[data-theme="blanco"] .sil{border-color:rgba(255,255,255,.55)}
 
 <div id="scanModal"><div class="panel"><h2>¿Qué has cazado?</h2><img id="scanImg"><p class="muted">Busca el vehículo y la app lo guarda en su sitio, con su rareza y categoría. Si no sabes cuál es, guárdalo como avistamiento y ya lo identificamos.</p><input id="scanSearch" placeholder="Marca, modelo o año…"><div id="scanResults"></div><hr><input id="scanName" placeholder="No está en el catálogo: escribe lo que sepas (ej. coche rojo clásico)"><div class="row"><button class="primary" id="scanUnknown">Guardar avistamiento</button><button id="scanCancel">Cancelar</button></div></div></div>
 <div id="celebrate" class="celebrate" role="dialog" aria-modal="true"><div class="celebrateCard"><div id="celebrateKicker" class="metal">Nueva medalla</div><div class="celebrateDisc" id="celebrateMedal"></div><h2 id="celebrateTitle"></h2><div id="celebrateRank" class="metal"></div><p id="celebrateStats"></p><p id="celebrateNext" class="muted"></p><button class="primary" onclick="document.getElementById('celebrate').style.display='none'">Continuar</button></div></div>
-<footer>La grandeza nace de pequeños comienzos. · WiNKea v4.9 · 1753 coleccionables</footer><div id="overlay" onclick="this.style.display='none'"><div><img id="overlayImg"><p id="overlayTxt"></p><a id="downloadPhoto" class="btn primary" download="winkea-caza.jpg" onclick="event.stopPropagation()">⬇️ Guardar en galería</a><p class="muted">Toca fuera para cerrar</p></div></div>
+<footer>La grandeza nace de pequeños comienzos. · WiNKea v5.0 · 1753 coleccionables</footer><div id="overlay" onclick="this.style.display='none'"><div><img id="overlayImg"><p id="overlayTxt"></p><a id="downloadPhoto" class="btn primary" download="winkea-caza.jpg" onclick="event.stopPropagation()">⬇️ Guardar en galería</a><p class="muted">Toca fuera para cerrar</p></div></div>
 </main>
 <button id="scanBtn" aria-label="Escanear"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h1.2l1.6-2.2a1 1 0 0 1 .8-.4h5.8a1 1 0 0 1 .8.4L17.3 7h1.2A1.5 1.5 0 0 1 20 8.5v8A1.5 1.5 0 0 1 18.5 18h-13A1.5 1.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.5" r="3.2"/><circle cx="17.6" cy="9.6" r=".6" fill="currentColor"/></svg></button>
 <script>
@@ -304,7 +305,7 @@ const missions=[
 {id:"w2",period:"Semanal",title:"Fotógrafo de calle",desc:"Haz 3 fotos esta semana",xp:80,now:()=>data.stats.wPhotos,target:3},
 {id:"w3",period:"Semanal",title:"Al volante",desc:"Marca 1 vehículo como conducido",xp:50,now:()=>data.stats.wDriven,target:1}];
 function missionKey(m){return m.id+"-"+(m.period==="Diaria"?todayKey():weekKey())}
-function save(){try{localStorage.wainkData=JSON.stringify(data)}catch(e){alert("⚠️ Sin espacio en el móvil para guardar. Exporta una copia de seguridad en Perfil y borra fotos antiguas.");return}_dataVer++;render();checkCelebration()}
+function save(){try{localStorage.wainkData=JSON.stringify(data)}catch(e){alert("⚠️ Sin espacio en el móvil para guardar. Exporta una copia de seguridad en Perfil y borra fotos antiguas.");return}_dataVer++;render();checkCelebration();if(window.winkeaCloudQueue)window.winkeaCloudQueue()}
 function level(){return Math.floor(data.xp/250)+1}
 const ranks=[[60,"Mito WiNKea","💎","Diamante"],[50,"Maestro cazador","🟢","Esmeralda"],[40,"Leyenda de la calle","🔴","Rubí"],[30,"Coleccionista pro","🏆","Platino"],[20,"Cazador experto","🥇","Oro"],[10,"Aficionado","🥈","Plata"],[0,"Coleccionista novel","🥉","Bronce"]];
 function rank(){let l=level();return ranks.find(r=>l>=r[0])}
@@ -399,22 +400,185 @@ document.getElementById("avatarFile").onchange=e=>{let file=e.target.files[0];if
 
 try{checkCelebration()}catch(e){}try{render()}catch(e){}
 
+/* WiNKea v5.0 · Supabase fase 1 (REST/Auth fetch, sin librería pesada).
+   Solo clave publicable. Fotos NO se suben en esta fase. */
+(function(){
+const SB_URL='https://kvleiyhjzevnjtnzzbeh.supabase.co';
+const SB_KEY='sb_publishable_3I6VVD9EPsFsuhL9GR-_EQ_V74fpEYT';
+const SESSION_KEY='winkeaSupabaseSession',QUEUE_KEY='winkeaCloudQueue';
+const $=id=>document.getElementById(id);
+let session=null,syncing=false,processing=false,suppressDiff=false,rankingAt=0,rankingRows=null;
+let snapshot=new Map(),snapshotNick=data.nick||'',snapshotProgress='';
+const TXT={
+es:{intro:'Opcional: guarda tu garaje y entra en el ranking. Sin cuenta, WiNKea sigue igual en este móvil. Las fotos aún no se suben.',email:'Correo',password:'Contraseña',nickname:'Apodo para el ranking',login:'Entrar',signup:'Crear cuenta',sync:'Sincronizar ahora',logout:'Cerrar sesión',account:'Cuenta y nube',ranking:'Ranking WiNKea',refresh:'Actualizar ranking',local:'Sin cuenta: progreso solo en este móvil.',signed:'Sesión iniciada',synced:'Sincronizado ✓',syncing:'Sincronizando…',offline:'Sin conexión: se sincronizará cuando vuelva la red.',need:'Escribe correo y contraseña (mínimo 6 caracteres).',confirm:'Cuenta creada. Revisa tu correo para confirmarla y luego entra.',created:'Cuenta creada y garaje sincronizado ✓',welcome:'Sesión iniciada y garaje sincronizado ✓',out:'Sesión cerrada. Tu progreso local se queda en este móvil.',expired:'La sesión caducó. Entra otra vez cuando quieras.',loadRank:'Cargando ranking…',emptyRank:'Todavía no hay cazadores en el ranking.',rankError:'No se pudo cargar el ranking ahora.',level:'Nivel',error:'No se pudo completar. Revisa los datos o la conexión.'},
+en:{intro:'Optional: save your garage and join the ranking. Without an account, WiNKea works as before on this phone. Photos are not uploaded yet.',email:'Email',password:'Password',nickname:'Ranking nickname',login:'Sign in',signup:'Create account',sync:'Sync now',logout:'Sign out',account:'Account and cloud',ranking:'WiNKea ranking',refresh:'Refresh ranking',local:'No account: progress stays on this phone.',signed:'Signed in',synced:'Synced ✓',syncing:'Syncing…',offline:'Offline: it will sync when the network returns.',need:'Enter email and password (at least 6 characters).',confirm:'Account created. Check your email to confirm it, then sign in.',created:'Account created and garage synced ✓',welcome:'Signed in and garage synced ✓',out:'Signed out. Your local progress stays on this phone.',expired:'Session expired. Sign in again whenever you like.',loadRank:'Loading ranking…',emptyRank:'No hunters in the ranking yet.',rankError:'Could not load the ranking right now.',level:'Level',error:'Could not complete that. Check your details or connection.'}};
+const T=()=>TXT[document.documentElement.lang==='en'?'en':'es'];
+function status(msg){const e=$('cloudStatus');if(e)e.textContent=msg||''}
+function slug(v){return normKey(v||'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')}
+function vehicleKey(x){if(x.cloudKey)return x.cloudKey;return [slug(x.brand),slug(x.model),slug(x.years),slug(x.type)].filter(Boolean).join('|').slice(0,160)}
+function rarityXp(r){return {'Común':10,'Poco común':25,'Raro':50,'Legendario':100}[r]||25}
+function cloudStatus(x){if(x.status==='Propio')return 'Propio';if(x.status==='Deseado')return 'Deseado';if(x.status||x.photo)return 'Coleccionado';return ''}
+function statusRank(st){return st==='Propio'?3:(st==='Coleccionado'||st==='Visto')?2:st==='Deseado'?1:0}
+function rowFor(x){const st=cloudStatus(x);if(!st)return null;const rarity=['Común','Poco común','Raro','Legendario'].includes(x.rarity)?x.rarity:'Común';return{vehicle_key:vehicleKey(x),status:st,rarity:rarity,xp_awarded:st==='Deseado'?0:Math.min(200,(x.collectedXp?rarityXp(rarity):0)+(x.drivenXp?15:0))}}
+function localRows(){const m=new Map();data.items.forEach(x=>{const r=rowFor(x);if(r)m.set(r.vehicle_key,r)});return m}
+/* XP total != XP de vehículos: data.xp incluye misiones y XP histórico.
+   Ibiza Poco común propio/colectado 25 + conducido 15 = 40 en collections;
+   el resto se sincroniza como misiones reclamadas + residual único fase 1b. */
+const MISSION_XP={d1:30,d2:10,d3:20,w1:100,w2:80,w3:50};
+function missionIdFromKey(k){const m=String(k||'').match(/^(d1|d2|d3|w1|w2|w3)-/);return m?m[1]:''}
+function claimedMissionXp(keys){return [...new Set(keys||[])].reduce((sum,k)=>sum+(MISSION_XP[missionIdFromKey(k)]||0),0)}
+function vehicleXpTotal(rows){let sum=0;(rows||localRows()).forEach(r=>{if(r.status==='Coleccionado'||r.status==='Propio')sum+=r.xp_awarded||0});return sum}
+function localResidualXp(){return Math.max(0,(+data.xp||0)-vehicleXpTotal()-claimedMissionXp(data.claimed))}
+function progressKey(){return JSON.stringify({xp:+data.xp||0,claimed:[...(data.claimed||[])].sort()})}
+function baseline(){snapshot=localRows();snapshotNick=data.nick||'';snapshotProgress=progressKey()}
+function queue(){try{return JSON.parse(localStorage[QUEUE_KEY]||'[]')}catch(e){return[]}}
+function setQueue(q){try{localStorage[QUEUE_KEY]=JSON.stringify(q.slice(-200))}catch(e){}}
+function addOp(op){if(!session||!session.user)return;const q=queue().filter(o=>!(o.user_id===session.user.id&&o.type===op.type&&(o.key||'')===(op.key||'')));q.push({...op,user_id:session.user.id});setQueue(q);processQueue()}
+window.winkeaCloudQueue=function(){if(suppressDiff)return;const now=localRows();
+ if(session&&session.user){now.forEach((r,k)=>{if(JSON.stringify(snapshot.get(k))!==JSON.stringify(r))addOp({type:'upsert',key:k,row:r})});
+ snapshot.forEach((r,k)=>{if(!now.has(k))addOp({type:'delete',key:k})});
+ if((data.nick||'')!==snapshotNick&&data.nick)addOp({type:'profile',key:'profile',nickname:data.nick});
+ if(progressKey()!==snapshotProgress)addOp({type:'progress',key:'progress'});}
+ snapshot=now;snapshotNick=data.nick||'';snapshotProgress=progressKey()};
+async function sbFetch(path,opts={},auth=true){const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),12000);
+ const headers={apikey:SB_KEY,'Content-Type':'application/json',...(opts.headers||{})};
+ headers.Authorization='Bearer '+((auth&&session&&session.access_token)?session.access_token:SB_KEY);
+ try{const res=await fetch(SB_URL+path,{...opts,headers,signal:ctrl.signal});const text=await res.text();let body=null;try{body=text?JSON.parse(text):null}catch(e){body=text}
+ if(!res.ok){const msg=(body&&(body.msg||body.message||body.error_description||body.error))||('HTTP '+res.status);throw new Error(msg)}return body}
+ finally{clearTimeout(timer)}}
+function saveSession(s){session=s&&s.access_token?s:null;try{if(session)localStorage[SESSION_KEY]=JSON.stringify(session);else localStorage.removeItem(SESSION_KEY)}catch(e){}paintCloud()}
+function restoreSession(){try{session=JSON.parse(localStorage[SESSION_KEY]||'null')}catch(e){session=null}if(session&&!session.access_token)session=null}
+async function refreshSession(){if(!session||!session.refresh_token)throw new Error('no session');
+ const s=await sbFetch('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:JSON.stringify({refresh_token:session.refresh_token})},false);saveSession(s);return s}
+async function ensureFresh(){if(!session)return false;const exp=session.expires_at?session.expires_at*1000:0;
+ if(exp&&exp-Date.now()<60000)await refreshSession();return !!session}
+async function rest(path,opts={}){try{await ensureFresh()}catch(e){saveSession(null);status(T().expired);throw e}
+ try{return await sbFetch(path,opts,true)}catch(e){if(/jwt|token|unauthor/i.test(e.message||'')){await refreshSession();return sbFetch(path,opts,true)}throw e}}
+async function upsertRows(rows){for(let i=0;i<rows.length;i+=100){const chunk=rows.slice(i,i+100).map(r=>({...r,user_id:session.user.id}));
+ await rest('/rest/v1/collections?on_conflict=user_id,vehicle_key',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify(chunk)})}}
+async function deleteRow(key){await rest('/rest/v1/collections?user_id=eq.'+encodeURIComponent(session.user.id)+'&vehicle_key=eq.'+encodeURIComponent(key),{method:'DELETE',headers:{Prefer:'return=minimal'}})}
+async function syncNickname(nick){nick=(nick||'').trim().slice(0,30);if(nick.length<2)return;
+ const rows=await rest('/rest/v1/profiles?select=id,nickname&id=eq.'+encodeURIComponent(session.user.id));
+ if(rows&&rows.length)await rest('/rest/v1/profiles?id=eq.'+encodeURIComponent(session.user.id),{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({nickname:nick})});
+ else await rest('/rest/v1/profiles',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({id:session.user.id,nickname:nick})})}
+async function processQueue(){if(processing||syncing||!session||!session.user)return;processing=true;let needProgress=false;
+ try{let q=queue();for(const op of [...q]){if(op.user_id!==session.user.id)continue;
+   if(op.type==='progress'){needProgress=true}
+   else if(op.type==='upsert')await upsertRows([op.row]);else if(op.type==='delete')await deleteRow(op.key);else if(op.type==='profile')await syncNickname(op.nickname);
+   q=queue().filter(o=>o!==op&&JSON.stringify(o)!==JSON.stringify(op));setQueue(q)}
+  if(session&&!needProgress)status(T().synced)}catch(e){needProgress=false;status(T().offline)}finally{processing=false}
+ if(needProgress&&session){try{await syncMerge('')}catch(e){const q=queue();if(!q.some(o=>o.user_id===session.user.id&&o.type==='progress')){q.push({type:'progress',key:'progress',user_id:session.user.id});setQueue(q)}}}}
+async function fetchProfileProgress(){
+ try{const rows=await rest('/rest/v1/profiles?select=nickname,xp,level,legacy_xp,legacy_xp_claimed_at&id=eq.'+encodeURIComponent(session.user.id));
+  return{available:true,profile:(rows&&rows[0])||null}}catch(e){
+  const rows=await rest('/rest/v1/profiles?select=nickname,xp,level&id=eq.'+encodeURIComponent(session.user.id));
+  return{available:false,profile:(rows&&rows[0])||null}}}
+async function fetchMissionClaims(){
+ try{return{available:true,rows:await rest('/rest/v1/mission_claims?select=mission_key,mission_id,xp&user_id=eq.'+encodeURIComponent(session.user.id))||[]}}
+ catch(e){return{available:false,rows:[]}}}
+async function upsertMissionClaims(keys){
+ const rows=[...new Set(keys||[])].map(k=>{const id=missionIdFromKey(k);return id?{user_id:session.user.id,mission_key:k,mission_id:id,xp:MISSION_XP[id]}:null}).filter(Boolean);
+ for(let i=0;i<rows.length;i+=100){await rest('/rest/v1/mission_claims?on_conflict=user_id,mission_key',{method:'POST',headers:{Prefer:'resolution=ignore-duplicates,return=minimal'},body:JSON.stringify(rows.slice(i,i+100))})}
+ return rows}
+function mergeRow(a,b){if(!a)return b;if(!b)return a;const st=statusRank(b.status)>statusRank(a.status)?b.status:a.status;
+ return{vehicle_key:a.vehicle_key,status:st,rarity:a.rarity||b.rarity,xp_awarded:st==='Deseado'?0:Math.max(a.xp_awarded||0,b.xp_awarded||0)}}
+async function syncMerge(preferredNick){if(!session||!session.user||syncing)return;syncing=true;status(T().syncing);
+ try{await ensureFresh();
+  const initialLocalXp=+data.xp||0;
+  const residualXp=localResidualXp();
+  const pending=queue().filter(o=>o.user_id===session.user.id);
+  const pendingDeletes=new Set(pending.filter(o=>o.type==='delete').map(o=>o.key));
+  const cloud=await rest('/rest/v1/collections?select=vehicle_key,status,rarity,xp_awarded&user_id=eq.'+encodeURIComponent(session.user.id));
+  const profileState=await fetchProfileProgress();
+  const missionState=await fetchMissionClaims();
+  const progressAvailable=profileState.available&&missionState.available;
+  const merged=new Map();
+  (cloud||[]).forEach(r=>{if(!pendingDeletes.has(r.vehicle_key))merged.set(r.vehicle_key,{vehicle_key:r.vehicle_key,status:r.status,rarity:r.rarity,xp_awarded:r.xp_awarded||0})});
+  localRows().forEach((r,k)=>merged.set(k,mergeRow(merged.get(k),r)));
+  // Descarga/fusión a local conservando fotos y progreso locales.
+  const byKey=new Map(data.items.map(x=>[vehicleKey(x),x]));
+  merged.forEach(r=>{let x=byKey.get(r.vehicle_key);
+   if(!x){x={id:Date.now()+Math.floor(Math.random()*100000),brand:'Nube',model:r.vehicle_key,type:'Coche',family:'Garaje en la nube',years:'',rarity:r.rarity||'Común',status:'',photo:'',cloudKey:r.vehicle_key};data.items.push(x);byKey.set(r.vehicle_key,x)}
+   const localSt=cloudStatus(x);if(statusRank(r.status)>statusRank(localSt))x.status=r.status==='Coleccionado'?'Visto':r.status;
+   if(r.status!=='Deseado'&&(r.xp_awarded||0)>0){x.collectedXp=true;if((r.xp_awarded||0)>=rarityXp(x.rarity)+15){x.driven=true;x.drivenXp=true}}
+   if(!x.rarity&&r.rarity)x.rarity=r.rarity});
+  // Misiones: unión local+nube, sin bajar progreso local.
+  const claimedKeys=[...new Set([...(data.claimed||[]),...missionState.rows.map(r=>r.mission_key)])];
+  if(progressAvailable)data.claimed=claimedKeys;
+  // Nickname: preferido del formulario, luego local, luego nube.
+  let nick=(preferredNick||data.nick||'').trim();
+  const prof=profileState.profile;
+  if(!nick&&prof&&prof.nickname){nick=prof.nickname;data.nick=nick}
+  if(nick){data.nick=nick;await syncNickname(nick)}
+  await upsertRows([...merged.values()]);
+  for(const k of pendingDeletes)await deleteRow(k);
+  let legacyXp=prof&&prof.legacy_xp?prof.legacy_xp:0;
+  if(progressAvailable){
+   await upsertMissionClaims(claimedKeys);
+   if(residualXp>0&&(!prof||!prof.legacy_xp_claimed_at)){
+    const claimedLegacy=await rest('/rest/v1/rpc/set_legacy_xp_once',{method:'POST',body:JSON.stringify({amount:Math.min(1000,residualXp)})});
+    legacyXp=typeof claimedLegacy==='number'?claimedLegacy:residualXp;
+   }
+  }
+  const finalProfileState=await fetchProfileProgress();
+  const finalProfile=finalProfileState.profile;
+  const computedTotal=vehicleXpTotal(merged)+(progressAvailable?claimedMissionXp(claimedKeys)+legacyXp:0);
+  const cloudTotal=Math.max(finalProfile&&finalProfile.xp?finalProfile.xp:0,computedTotal);
+  // Nunca bajar el progreso local; si la nube trae más, se adopta.
+  data.xp=Math.max(initialLocalXp,cloudTotal);
+  setQueue(queue().filter(o=>o.user_id!==session.user.id));
+  suppressDiff=true;try{localStorage.wainkData=JSON.stringify(data)}catch(e){}baseline();render();suppressDiff=false;
+  rankingAt=0;status(T().synced);loadRanking(true);
+ }catch(e){suppressDiff=false;status(T().offline);throw e}finally{syncing=false;paintCloud()}}
+function paintRanking(){const box=$('rankingList');if(!box)return;const t=T();
+ if(!rankingRows){box.innerHTML='<p class="muted">'+esc(t.loadRank)+'</p>';return}
+ if(!rankingRows.length){box.innerHTML='<p class="muted">'+esc(t.emptyRank)+'</p>';return}
+ box.innerHTML=rankingRows.map(r=>'<div class="rankingRow"><span class="rankingPos">#'+esc(r.position)+'</span><span><b>'+esc(r.nickname||'Cazador WiNKea')+'</b><br><span class="rankingMeta">'+esc(t.level)+' '+esc(r.level)+'</span></span><b>'+esc(r.xp)+' XP</b></div>').join('')}
+async function loadRanking(force=false){if(!force&&rankingRows&&Date.now()-rankingAt<60000){paintRanking();return}
+ try{rankingRows=await sbFetch('/rest/v1/ranking?select=position,nickname,xp,level&order=position.asc&limit=50',{},false)||[];rankingAt=Date.now();paintRanking()}
+ catch(e){const box=$('rankingList');if(box)box.innerHTML='<p class="muted">'+esc(T().rankError)+'</p>'}}
+window.paintCloud=function(){const t=T();if(!$('cloudPanel'))return;
+ $('cloudTitle').textContent=t.account;$('rankingTitle').textContent=t.ranking;$('cloudIntro').textContent=t.intro;
+ $('cloudEmail').placeholder=t.email;$('cloudPassword').placeholder=t.password;$('cloudNickname').placeholder=t.nickname;
+ $('cloudLogin').textContent=t.login;$('cloudSignup').textContent=t.signup;$('cloudSync').textContent=t.sync;$('cloudLogout').textContent=t.logout;$('rankingRefresh').textContent=t.refresh;
+ const signed=!!(session&&session.user);$('cloudAuth').classList.toggle('hidden',signed);$('cloudSession').classList.toggle('hidden',!signed);
+ if(signed)$('cloudUser').textContent=t.signed+(data.nick?' · '+data.nick:'');
+ if(!$('cloudStatus').textContent)status(signed?t.synced:t.local);paintRanking()};
+function credentials(){return{email:$('cloudEmail').value.trim(),password:$('cloudPassword').value,nickname:$('cloudNickname').value.trim()||data.nick||''}}
+async function busy(fn){const btns=[$('cloudLogin'),$('cloudSignup'),$('cloudSync'),$('cloudLogout')];btns.forEach(b=>b&&(b.disabled=true));
+ try{await fn()}catch(e){status((e&&e.message)?e.message:T().error)}finally{btns.forEach(b=>b&&(b.disabled=false));paintCloud()}}
+$('cloudSignup').onclick=()=>busy(async()=>{const c=credentials();if(!c.email||c.password.length<6){status(T().need);return}
+ const body={email:c.email,password:c.password,data:{nickname:c.nickname||'Cazador WiNKea'}};
+ const s=await sbFetch('/auth/v1/signup',{method:'POST',body:JSON.stringify(body)},false);
+ if(s&&s.access_token){saveSession(s);await syncMerge(c.nickname);status(T().created)}else status(T().confirm)});
+$('cloudLogin').onclick=()=>busy(async()=>{const c=credentials();if(!c.email||c.password.length<6){status(T().need);return}
+ const s=await sbFetch('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email:c.email,password:c.password})},false);
+ saveSession(s);await syncMerge(c.nickname);status(T().welcome)});
+$('cloudSync').onclick=()=>busy(async()=>{await syncMerge('')});
+$('cloudLogout').onclick=()=>busy(async()=>{try{await sbFetch('/auth/v1/logout',{method:'POST',body:'{}'},true)}catch(e){}
+ saveSession(null);baseline();status(T().out)});
+$('rankingRefresh').onclick=()=>loadRanking(true);
+document.querySelectorAll('nav [data-tab="profile"]').forEach(b=>b.addEventListener('click',()=>{paintCloud();loadRanking(false)}));
+baseline();restoreSession();
+setTimeout(async()=>{paintCloud();if(session){try{await syncMerge('')}catch(e){}}},0);
+})();
+
 const soundToggle=document.getElementById('soundToggle');function paintSound(){soundToggle.textContent=localStorage.winkeaSoundOff==='1'?'🔇 Sonido de escaneo: apagado':'🔊 Sonido de escaneo: encendido'}soundToggle.onclick=()=>{localStorage.winkeaSoundOff=localStorage.winkeaSoundOff==='1'?'0':'1';paintSound();if(localStorage.winkeaSoundOff!=='1')scanSound()};paintSound();
 /* Ajustes v3.2: tema e idioma persistentes, sin tocar wainkData */
 let winkeaSettings={theme:'rosa',lang:'es'};try{Object.assign(winkeaSettings,JSON.parse(localStorage.winkeaSettings||'{}'))}catch(e){}
 function saveSettings(){try{localStorage.winkeaSettings=JSON.stringify(winkeaSettings)}catch(e){}}
-const I18N={es:{tag:'TU MUNDO. TU GARAJE. TU COLECCIÓN.',stats:['Vehículos registrados','Experiencia XP','Nivel'],tabs:['Catálogo','Mi garaje','Misiones','Perfil','Ajustes'],search:'Buscar marca, modelo o año…',all:'Todos',car:'Coche',bike:'Moto',garage:'Mi garaje',garageSub:'Tu vitrina: coleccionados, propios, conducidos y deseados.',missions:'Misiones y recompensas',profile:'Tu perfil',nick:'Tu nombre o apodo',saveNick:'Guardar apodo',avatar:'📷 Foto de perfil',share:'Compartir mi medalla',own:'Mis coches propios',progress:'Progreso al siguiente nivel',export:'Exportar copia de seguridad',import:'Importar copia',reset:'Reiniciar progreso',sighting:'Añadir avistamiento',customName:'Marca y modelo',saveVehicle:'Guardar vehículo fotografiado',byType:'Tu colección por tipo',settings:'Ajustes',theme:'Tema de colores',themes:['Negro y rosa','Negro y azul','Negro y rojo','Negro y amarillo','Negro y naranja','Negro y blanco','Negro y verde'],lang:'Idioma',soundOn:'🔊 Sonido de escaneo: encendido',soundOff:'🔇 Sonido de escaneo: apagado',scanTitle:'¿Qué has cazado?',scanSearch:'Marca, modelo o año…',scanUnknown:'Guardar avistamiento',cancel:'Cancelar',footer:'La grandeza nace de pequeños comienzos. · WiNKea v4.9 · 1753 coleccionables'},
-en:{tag:'YOUR WORLD. YOUR GARAGE. YOUR COLLECTION.',stats:['Registered vehicles','Experience XP','Level'],tabs:['Catalogue','My garage','Missions','Profile','Settings'],search:'Search brand, model or year…',all:'All',car:'Car',bike:'Motorbike',garage:'My garage',garageSub:'Your showcase: collected, owned, driven and wanted.',missions:'Missions and rewards',profile:'Your profile',nick:'Your name or nickname',saveNick:'Save nickname',avatar:'📷 Profile photo',share:'Share my medal',own:'My own cars',progress:'Progress to next level',export:'Export backup',import:'Import backup',reset:'Reset progress',sighting:'Add sighting',customName:'Brand and model',saveVehicle:'Save photographed vehicle',byType:'Your collection by type',settings:'Settings',theme:'Colour theme',themes:['Black and pink','Black and blue','Black and red','Black and yellow','Black and orange','Black and white','Black and green'],lang:'Language',soundOn:'🔊 Scan sound: on',soundOff:'🔇 Scan sound: off',scanTitle:'What have you spotted?',scanSearch:'Brand, model or year…',scanUnknown:'Save sighting',cancel:'Cancel',footer:'Greatness comes from small beginnings. · WiNKea v4.9 · 1753 collectibles'}};
+const I18N={es:{tag:'TU MUNDO. TU GARAJE. TU COLECCIÓN.',stats:['Vehículos registrados','Experiencia XP','Nivel'],tabs:['Catálogo','Mi garaje','Misiones','Perfil','Ajustes'],search:'Buscar marca, modelo o año…',all:'Todos',car:'Coche',bike:'Moto',garage:'Mi garaje',garageSub:'Tu vitrina: coleccionados, propios, conducidos y deseados.',missions:'Misiones y recompensas',profile:'Tu perfil',nick:'Tu nombre o apodo',saveNick:'Guardar apodo',avatar:'📷 Foto de perfil',share:'Compartir mi medalla',own:'Mis coches propios',progress:'Progreso al siguiente nivel',export:'Exportar copia de seguridad',import:'Importar copia',reset:'Reiniciar progreso',sighting:'Añadir avistamiento',customName:'Marca y modelo',saveVehicle:'Guardar vehículo fotografiado',byType:'Tu colección por tipo',settings:'Ajustes',theme:'Tema de colores',themes:['Negro y rosa','Negro y azul','Negro y rojo','Negro y amarillo','Negro y naranja','Negro y blanco','Negro y verde'],lang:'Idioma',soundOn:'🔊 Sonido de escaneo: encendido',soundOff:'🔇 Sonido de escaneo: apagado',scanTitle:'¿Qué has cazado?',scanSearch:'Marca, modelo o año…',scanUnknown:'Guardar avistamiento',cancel:'Cancelar',footer:'La grandeza nace de pequeños comienzos. · WiNKea v5.0 · 1753 coleccionables'},
+en:{tag:'YOUR WORLD. YOUR GARAGE. YOUR COLLECTION.',stats:['Registered vehicles','Experience XP','Level'],tabs:['Catalogue','My garage','Missions','Profile','Settings'],search:'Search brand, model or year…',all:'All',car:'Car',bike:'Motorbike',garage:'My garage',garageSub:'Your showcase: collected, owned, driven and wanted.',missions:'Missions and rewards',profile:'Your profile',nick:'Your name or nickname',saveNick:'Save nickname',avatar:'📷 Profile photo',share:'Share my medal',own:'My own cars',progress:'Progress to next level',export:'Export backup',import:'Import backup',reset:'Reset progress',sighting:'Add sighting',customName:'Brand and model',saveVehicle:'Save photographed vehicle',byType:'Your collection by type',settings:'Settings',theme:'Colour theme',themes:['Black and pink','Black and blue','Black and red','Black and yellow','Black and orange','Black and white','Black and green'],lang:'Language',soundOn:'🔊 Scan sound: on',soundOff:'🔇 Scan sound: off',scanTitle:'What have you spotted?',scanSearch:'Brand, model or year…',scanUnknown:'Save sighting',cancel:'Cancel',footer:'Greatness comes from small beginnings. · WiNKea v5.0 · 1753 collectibles'}};
 function applySettings(){document.body.dataset.theme=winkeaSettings.theme;document.documentElement.lang=winkeaSettings.lang;const t=I18N[winkeaSettings.lang]||I18N.es;const q=(sel,v)=>{const e=document.querySelector(sel);if(e)e.textContent=v};
 q('.tag',t.tag);document.querySelectorAll('.stat small').forEach((e,i)=>e.textContent=t.stats[i]);document.querySelectorAll('nav [data-tab]').forEach((e,i)=>e.textContent=t.tabs[i]);
 document.getElementById('search').placeholder=t.search;const type=document.getElementById('type');type.options[0].text=t.all;type.options[1].text=t.car;type.options[2].text=t.bike;
-q('#garage h2',t.garage);q('#garage .muted',t.garageSub);q('#missions h2',t.missions);const ph=document.querySelectorAll('#profile h2');if(ph[0])ph[0].textContent=t.profile;if(ph[1])ph[1].textContent=t.own;if(ph[2])ph[2].textContent=t.sighting;if(ph[3])ph[3].textContent=t.byType;
+q('#garage h2',t.garage);q('#garage .muted',t.garageSub);q('#missions h2',t.missions);const ph=document.querySelectorAll('#profile h2');if(ph[0])ph[0].textContent=t.profile;if(ph[3])ph[3].textContent=t.own;if(ph[4])ph[4].textContent=t.sighting;if(ph[5])ph[5].textContent=t.byType;
 document.getElementById('nickInput').placeholder=t.nick;q('#saveNick',t.saveNick);q('label[for="avatarFile"]',t.avatar);q('#shareMedal',t.share);q('#export',t.export);q('label[for="importFile"]',t.import);q('#reset',t.reset);
 document.getElementById('customName').placeholder=t.customName;q('#addCustom',t.saveVehicle);q('#settingsTitle',t.settings);q('#themeLabel',t.theme);q('#langLabel',t.lang);
 document.querySelectorAll('[data-theme-btn]').forEach((e,i)=>{e.textContent=t.themes[i];e.classList.toggle('active',e.dataset.themeBtn===winkeaSettings.theme)});
 document.querySelectorAll('[data-lang-btn]').forEach(e=>e.classList.toggle('active',e.dataset.langBtn===winkeaSettings.lang));
 soundToggle.textContent=localStorage.winkeaSoundOff==='1'?t.soundOff:t.soundOn;
-q('#scanModal h2',t.scanTitle);document.getElementById('scanSearch').placeholder=t.scanSearch;q('#scanUnknown',t.scanUnknown);q('#scanCancel',t.cancel);q('footer',t.footer)}
+q('#scanModal h2',t.scanTitle);document.getElementById('scanSearch').placeholder=t.scanSearch;q('#scanUnknown',t.scanUnknown);q('#scanCancel',t.cancel);q('footer',t.footer);if(window.paintCloud)window.paintCloud()}
 document.querySelectorAll('[data-theme-btn]').forEach(e=>e.onclick=()=>{winkeaSettings.theme=e.dataset.themeBtn;saveSettings();applySettings()});
 document.querySelectorAll('[data-lang-btn]').forEach(e=>e.onclick=()=>{winkeaSettings.lang=e.dataset.langBtn;saveSettings();applySettings()});
 soundToggle.addEventListener('click',()=>setTimeout(applySettings,0));
