@@ -292,6 +292,74 @@ nav button.active{background:var(--accent)!important;color:#fff!important}
 body[data-theme="blanco"] nav{background:#08060c!important}
 body[data-theme="blanco"] nav button{color:#d8dae0!important}
 body[data-theme="blanco"] nav button.active{background:#fff!important;color:#000!important}
+
+/* v7.3: con 1-2 coleccionables, tarjeta grande a todo el ancho */
+#garageList:has(>.vehicle):not(:has(>.vehicle~.vehicle~.vehicle)),
+#ownList:has(>.vehicle):not(:has(>.vehicle~.vehicle~.vehicle)),
+#profileTabList:has(>.vehicle):not(:has(>.vehicle~.vehicle~.vehicle)){grid-template-columns:minmax(0,1fr);justify-items:center}
+#garageList:has(>.vehicle):not(:has(>.vehicle~.vehicle~.vehicle))>.vehicle,
+#ownList:has(>.vehicle):not(:has(>.vehicle~.vehicle~.vehicle))>.vehicle,
+#profileTabList:has(>.vehicle):not(:has(>.vehicle~.vehicle~.vehicle))>.vehicle{width:100%;max-width:560px;justify-self:center;padding:12px;contain-intrinsic-size:auto 560px}
+#garageList:has(>.vehicle):not(:has(>.vehicle~.vehicle~.vehicle)) .cromo,
+#ownList:has(>.vehicle):not(:has(>.vehicle~.vehicle~.vehicle)) .cromo,
+#profileTabList:has(>.vehicle):not(:has(>.vehicle~.vehicle~.vehicle)) .cromo{padding:12px}
+#garageList:has(>.vehicle):not(:has(>.vehicle~.vehicle~.vehicle)) .photo,
+#ownList:has(>.vehicle):not(:has(>.vehicle~.vehicle~.vehicle)) .photo,
+#profileTabList:has(>.vehicle):not(:has(>.vehicle~.vehicle~.vehicle)) .photo{width:100%;aspect-ratio:16/9;object-fit:cover}
+#garageList:has(>.vehicle):not(:has(>.vehicle~.vehicle~.vehicle)) h3,
+#ownList:has(>.vehicle):not(:has(>.vehicle~.vehicle~.vehicle)) h3,
+#profileTabList:has(>.vehicle):not(:has(>.vehicle~.vehicle~.vehicle)) h3{font-size:20px;line-height:1.15;margin:10px 1px 3px}
+#garageList:has(>.vehicle):not(:has(>.vehicle~.vehicle~.vehicle)) .cromo-meta,
+#ownList:has(>.vehicle):not(:has(>.vehicle~.vehicle~.vehicle)) .cromo-meta,
+#profileTabList:has(>.vehicle):not(:has(>.vehicle~.vehicle~.vehicle)) .cromo-meta{font-size:13px!important}
+#garageList:has(>.vehicle):not(:has(>.vehicle~.vehicle~.vehicle)) .cromo-specs,
+#ownList:has(>.vehicle):not(:has(>.vehicle~.vehicle~.vehicle)) .cromo-specs,
+#profileTabList:has(>.vehicle):not(:has(>.vehicle~.vehicle~.vehicle)) .cromo-specs{font-size:13px;padding:8px 10px}
+#garageList:has(>.vehicle):not(:has(>.vehicle~.vehicle~.vehicle)) .cromo-foot,
+#ownList:has(>.vehicle):not(:has(>.vehicle~.vehicle~.vehicle)) .cromo-foot,
+#profileTabList:has(>.vehicle):not(:has(>.vehicle~.vehicle~.vehicle)) .cromo-foot{font-size:11px}
+#garageList:has(>.vehicle):not(:has(>.vehicle~.vehicle~.vehicle)) .cromo-top,
+#ownList:has(>.vehicle):not(:has(>.vehicle~.vehicle~.vehicle)) .cromo-top,
+#profileTabList:has(>.vehicle):not(:has(>.vehicle~.vehicle~.vehicle)) .cromo-top{min-width:0;gap:8px;margin-bottom:9px}
+#garageList:has(>.vehicle):not(:has(>.vehicle~.vehicle~.vehicle)) .cromo-brand,
+#ownList:has(>.vehicle):not(:has(>.vehicle~.vehicle~.vehicle)) .cromo-brand,
+#profileTabList:has(>.vehicle):not(:has(>.vehicle~.vehicle~.vehicle)) .cromo-brand{font-size:16px;flex:0 1 auto;min-width:0}
+#garageList:has(>.vehicle):not(:has(>.vehicle~.vehicle~.vehicle)) .cromo-rarity,
+#ownList:has(>.vehicle):not(:has(>.vehicle~.vehicle~.vehicle)) .cromo-rarity,
+#profileTabList:has(>.vehicle):not(:has(>.vehicle~.vehicle~.vehicle)) .cromo-rarity{font-size:10.5px;letter-spacing:.4px;padding:5px 10px;max-width:58%;flex:0 1 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#garageList:has(>.vehicle):not(:has(>.vehicle~.vehicle~.vehicle)) .chips,
+#ownList:has(>.vehicle):not(:has(>.vehicle~.vehicle~.vehicle)) .chips,
+#profileTabList:has(>.vehicle):not(:has(>.vehicle~.vehicle~.vehicle)) .chips{gap:6px;margin:8px 0}
+#garageList:has(>.vehicle):not(:has(>.vehicle~.vehicle~.vehicle)) .chip,
+#ownList:has(>.vehicle):not(:has(>.vehicle~.vehicle~.vehicle)) .chip,
+#profileTabList:has(>.vehicle):not(:has(>.vehicle~.vehicle~.vehicle)) .chip{font-size:11px;padding:4px 9px}
+#garageList:has(>.vehicle):not(:has(>.vehicle~.vehicle~.vehicle)) .actions,
+#ownList:has(>.vehicle):not(:has(>.vehicle~.vehicle~.vehicle)) .actions,
+#profileTabList:has(>.vehicle):not(:has(>.vehicle~.vehicle~.vehicle)) .actions{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:9px}
+#garageList:has(>.vehicle):not(:has(>.vehicle~.vehicle~.vehicle)) .actions button,
+#ownList:has(>.vehicle):not(:has(>.vehicle~.vehicle~.vehicle)) .actions button,
+#profileTabList:has(>.vehicle):not(:has(>.vehicle~.vehicle~.vehicle)) .actions button{min-height:42px;padding:8px 5px;font-size:12px;line-height:1.15;overflow-wrap:anywhere}
+@media(max-width:380px){
+#garageList:has(>.vehicle):not(:has(>.vehicle~.vehicle~.vehicle))>.vehicle,
+#ownList:has(>.vehicle):not(:has(>.vehicle~.vehicle~.vehicle))>.vehicle,
+#profileTabList:has(>.vehicle):not(:has(>.vehicle~.vehicle~.vehicle))>.vehicle{padding:9px}
+#garageList:has(>.vehicle):not(:has(>.vehicle~.vehicle~.vehicle)) h3,
+#ownList:has(>.vehicle):not(:has(>.vehicle~.vehicle~.vehicle)) h3,
+#profileTabList:has(>.vehicle):not(:has(>.vehicle~.vehicle~.vehicle)) h3{font-size:18px}
+#garageList:has(>.vehicle):not(:has(>.vehicle~.vehicle~.vehicle)) .actions button,
+#ownList:has(>.vehicle):not(:has(>.vehicle~.vehicle~.vehicle)) .actions button,
+#profileTabList:has(>.vehicle):not(:has(>.vehicle~.vehicle~.vehicle)) .actions button{font-size:11px;padding:7px 3px}
+}
+
+/* v7.3 cuadrado: como antes, proporcionada, no enorme */
+#garageList:has(>.vehicle):not(:has(>.vehicle~.vehicle~.vehicle))>.vehicle,#ownList:has(>.vehicle):not(:has(>.vehicle~.vehicle~.vehicle))>.vehicle,#profileTabList:has(>.vehicle):not(:has(>.vehicle~.vehicle~.vehicle))>.vehicle{width:100%;max-width:420px;justify-self:center;padding:9px;contain-intrinsic-size:auto 470px}
+#garageList:has(>.vehicle):not(:has(>.vehicle~.vehicle~.vehicle)) .cromo,#ownList:has(>.vehicle):not(:has(>.vehicle~.vehicle~.vehicle)) .cromo,#profileTabList:has(>.vehicle):not(:has(>.vehicle~.vehicle~.vehicle)) .cromo{padding:9px}
+#garageList:has(>.vehicle):not(:has(>.vehicle~.vehicle~.vehicle)) .photo,#ownList:has(>.vehicle):not(:has(>.vehicle~.vehicle~.vehicle)) .photo,#profileTabList:has(>.vehicle):not(:has(>.vehicle~.vehicle~.vehicle)) .photo{aspect-ratio:4/3}
+#garageList:has(>.vehicle):not(:has(>.vehicle~.vehicle~.vehicle)) h3,#ownList:has(>.vehicle):not(:has(>.vehicle~.vehicle~.vehicle)) h3,#profileTabList:has(>.vehicle):not(:has(>.vehicle~.vehicle~.vehicle)) h3{font-size:16px;margin:8px 1px 2px}
+#garageList:has(>.vehicle):not(:has(>.vehicle~.vehicle~.vehicle)) .cromo-meta,#ownList:has(>.vehicle):not(:has(>.vehicle~.vehicle~.vehicle)) .cromo-meta,#profileTabList:has(>.vehicle):not(:has(>.vehicle~.vehicle~.vehicle)) .cromo-meta{font-size:11px!important}
+#garageList:has(>.vehicle):not(:has(>.vehicle~.vehicle~.vehicle)) .cromo-specs,#ownList:has(>.vehicle):not(:has(>.vehicle~.vehicle~.vehicle)) .cromo-specs,#profileTabList:has(>.vehicle):not(:has(>.vehicle~.vehicle~.vehicle)) .cromo-specs{font-size:11px;padding:6px 8px}
+#garageList:has(>.vehicle):not(:has(>.vehicle~.vehicle~.vehicle)) .actions,#ownList:has(>.vehicle):not(:has(>.vehicle~.vehicle~.vehicle)) .actions,#profileTabList:has(>.vehicle):not(:has(>.vehicle~.vehicle~.vehicle)) .actions{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
+#garageList:has(>.vehicle):not(:has(>.vehicle~.vehicle~.vehicle)) .actions button,#ownList:has(>.vehicle):not(:has(>.vehicle~.vehicle~.vehicle)) .actions button,#profileTabList:has(>.vehicle):not(:has(>.vehicle~.vehicle~.vehicle)) .actions button{min-height:36px;padding:6px 3px;font-size:11px}
 </style></head>
 <body>
 <header><div class="brand">WiNK<span>ea</span></div><div class="tag">TU MUNDO. TU GARAJE. TU COLECCIÓN.</div></header>
@@ -320,7 +388,7 @@ body[data-theme="blanco"] nav button.active{background:#fff!important;color:#000
 
 <div id="scanModal"><div class="panel"><h2>¿Qué has cazado?</h2><img id="scanImg"><p class="muted" id="scanIntro">Con tu cuenta, WiNKea intenta reconocerlo solo. Confirma el modelo exacto o búscalo abajo. Evita que se lea la matrícula en la foto.</p><div id="scanCandidates" aria-live="polite"></div><form style="margin:0" role="search" autocomplete="off" onsubmit="return false"><input id="scanSearch" name="winkea-scan-search" type="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" inputmode="search" enterkeyhint="search" data-form-type="other" placeholder="Marca, modelo o año…"></form><div id="scanResults"></div><hr><input id="scanName" name="winkea-sighting-note" type="text" autocomplete="off" autocorrect="off" spellcheck="false" data-form-type="other" placeholder="No está en el catálogo: escribe lo que sepas (ej. coche rojo clásico)"><div class="row"><button class="primary" id="scanUnknown">Guardar avistamiento</button><button id="scanCancel">Cancelar</button></div></div></div>
 <div id="celebrate" class="celebrate" role="dialog" aria-modal="true"><div class="celebrateCard"><div id="celebrateKicker" class="metal">Nueva medalla</div><div class="celebrateDisc" id="celebrateMedal"></div><h2 id="celebrateTitle"></h2><div id="celebrateRank" class="metal"></div><p id="celebrateStats"></p><p id="celebrateNext" class="muted"></p><button class="primary" onclick="document.getElementById('celebrate').style.display='none'">Continuar</button></div></div>
-<footer>La grandeza nace de pequeños comienzos. · WiNKea v7.2 · 1755 coleccionables</footer><div id="overlay" onclick="this.style.display='none'"><div><img id="overlayImg"><p id="overlayTxt"></p><a id="downloadPhoto" class="btn primary" download="winkea-caza.jpg" onclick="event.stopPropagation()">⬇️ Guardar en galería</a><p class="muted">Toca fuera para cerrar</p></div></div>
+<footer>La grandeza nace de pequeños comienzos. · WiNKea v7.3 · 1755 coleccionables</footer><div id="overlay" onclick="this.style.display='none'"><div><img id="overlayImg"><p id="overlayTxt"></p><a id="downloadPhoto" class="btn primary" download="winkea-caza.jpg" onclick="event.stopPropagation()">⬇️ Guardar en galería</a><p class="muted">Toca fuera para cerrar</p></div></div>
 </main>
 <button id="scanBtn" aria-label="Escanear"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h1.2l1.6-2.2a1 1 0 0 1 .8-.4h5.8a1 1 0 0 1 .8.4L17.3 7h1.2A1.5 1.5 0 0 1 20 8.5v8A1.5 1.5 0 0 1 18.5 18h-13A1.5 1.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.5" r="3.2"/><circle cx="17.6" cy="9.6" r=".6" fill="currentColor"/></svg></button>
 <script>
@@ -1003,8 +1071,8 @@ const soundToggle=document.getElementById('soundToggle');function paintSound(){s
 /* Ajustes v3.2: tema e idioma persistentes, sin tocar wainkData */
 let winkeaSettings={theme:'rosa',lang:'es'};try{Object.assign(winkeaSettings,JSON.parse(localStorage.winkeaSettings||'{}'))}catch(e){}
 function saveSettings(){try{localStorage.winkeaSettings=JSON.stringify(winkeaSettings)}catch(e){}}
-const I18N={es:{tag:'TU MUNDO. TU GARAJE. TU COLECCIÓN.',stats:['Vehículos registrados','Experiencia XP','Nivel'],tabs:['Vehículos','Mi garaje','Misiones','Perfil','Ajustes'],search:'Buscar marca, modelo o año…',all:'Todos',car:'Coche',bike:'Moto',garage:'Mi garaje',garageSub:'Tu vitrina: coleccionados, propios, conducidos y deseados.',missions:'Misiones y recompensas',profile:'Tu perfil',nick:'Tu nombre o apodo',saveNick:'Guardar apodo',avatar:'📷 Foto de perfil',share:'Compartir mi medalla',own:'Mis coches propios',progress:'Progreso al siguiente nivel',export:'Exportar copia de seguridad',import:'Importar copia',reset:'Reiniciar progreso',sighting:'Añadir avistamiento',customName:'Marca y modelo',saveVehicle:'Guardar vehículo fotografiado',byType:'Tu colección por tipo',settings:'Ajustes',theme:'Tema de colores',themes:['Negro y rosa','Negro y azul','Negro y rojo','Negro y amarillo','Negro y naranja','Negro y blanco','Negro y verde'],lang:'Idioma',soundOn:'🔊 Sonido de escaneo: encendido',soundOff:'🔇 Sonido de escaneo: apagado',scanTitle:'¿Qué has cazado?',scanIntro:'Con tu cuenta, WiNKea intenta reconocerlo solo. Confirma el modelo exacto o búscalo abajo. Evita que se lea la matrícula en la foto.',scanSearch:'Marca, modelo o año…',scanUnknown:'Guardar avistamiento',cancel:'Cancelar',footer:'La grandeza nace de pequeños comienzos. · WiNKea v7.2 · 1755 coleccionables'},
-en:{tag:'YOUR WORLD. YOUR GARAGE. YOUR COLLECTION.',stats:['Registered vehicles','Experience XP','Level'],tabs:['Vehicles','My garage','Missions','Profile','Settings'],search:'Search brand, model or year…',all:'All',car:'Car',bike:'Motorbike',garage:'My garage',garageSub:'Your showcase: collected, owned, driven and wanted.',missions:'Missions and rewards',profile:'Your profile',nick:'Your name or nickname',saveNick:'Save nickname',avatar:'📷 Profile photo',share:'Share my medal',own:'My own cars',progress:'Progress to next level',export:'Export backup',import:'Import backup',reset:'Reset progress',sighting:'Add sighting',customName:'Brand and model',saveVehicle:'Save photographed vehicle',byType:'Your collection by type',settings:'Settings',theme:'Colour theme',themes:['Black and pink','Black and blue','Black and red','Black and yellow','Black and orange','Black and white','Black and green'],lang:'Language',soundOn:'🔊 Scan sound: on',soundOff:'🔇 Scan sound: off',scanTitle:'What have you spotted?',scanIntro:'With your account, WiNKea tries to recognise it automatically. Confirm the exact model or search below. Avoid showing a readable licence plate.',scanSearch:'Brand, model or year…',scanUnknown:'Save sighting',cancel:'Cancel',footer:'Greatness comes from small beginnings. · WiNKea v7.2 · 1755 collectibles'}};
+const I18N={es:{tag:'TU MUNDO. TU GARAJE. TU COLECCIÓN.',stats:['Vehículos registrados','Experiencia XP','Nivel'],tabs:['Vehículos','Mi garaje','Misiones','Perfil','Ajustes'],search:'Buscar marca, modelo o año…',all:'Todos',car:'Coche',bike:'Moto',garage:'Mi garaje',garageSub:'Tu vitrina: coleccionados, propios, conducidos y deseados.',missions:'Misiones y recompensas',profile:'Tu perfil',nick:'Tu nombre o apodo',saveNick:'Guardar apodo',avatar:'📷 Foto de perfil',share:'Compartir mi medalla',own:'Mis coches propios',progress:'Progreso al siguiente nivel',export:'Exportar copia de seguridad',import:'Importar copia',reset:'Reiniciar progreso',sighting:'Añadir avistamiento',customName:'Marca y modelo',saveVehicle:'Guardar vehículo fotografiado',byType:'Tu colección por tipo',settings:'Ajustes',theme:'Tema de colores',themes:['Negro y rosa','Negro y azul','Negro y rojo','Negro y amarillo','Negro y naranja','Negro y blanco','Negro y verde'],lang:'Idioma',soundOn:'🔊 Sonido de escaneo: encendido',soundOff:'🔇 Sonido de escaneo: apagado',scanTitle:'¿Qué has cazado?',scanIntro:'Con tu cuenta, WiNKea intenta reconocerlo solo. Confirma el modelo exacto o búscalo abajo. Evita que se lea la matrícula en la foto.',scanSearch:'Marca, modelo o año…',scanUnknown:'Guardar avistamiento',cancel:'Cancelar',footer:'La grandeza nace de pequeños comienzos. · WiNKea v7.3 · 1755 coleccionables'},
+en:{tag:'YOUR WORLD. YOUR GARAGE. YOUR COLLECTION.',stats:['Registered vehicles','Experience XP','Level'],tabs:['Vehicles','My garage','Missions','Profile','Settings'],search:'Search brand, model or year…',all:'All',car:'Car',bike:'Motorbike',garage:'My garage',garageSub:'Your showcase: collected, owned, driven and wanted.',missions:'Missions and rewards',profile:'Your profile',nick:'Your name or nickname',saveNick:'Save nickname',avatar:'📷 Profile photo',share:'Share my medal',own:'My own cars',progress:'Progress to next level',export:'Export backup',import:'Import backup',reset:'Reset progress',sighting:'Add sighting',customName:'Brand and model',saveVehicle:'Save photographed vehicle',byType:'Your collection by type',settings:'Settings',theme:'Colour theme',themes:['Black and pink','Black and blue','Black and red','Black and yellow','Black and orange','Black and white','Black and green'],lang:'Language',soundOn:'🔊 Scan sound: on',soundOff:'🔇 Scan sound: off',scanTitle:'What have you spotted?',scanIntro:'With your account, WiNKea tries to recognise it automatically. Confirm the exact model or search below. Avoid showing a readable licence plate.',scanSearch:'Brand, model or year…',scanUnknown:'Save sighting',cancel:'Cancel',footer:'Greatness comes from small beginnings. · WiNKea v7.3 · 1755 collectibles'}};
 function applySettings(){document.body.dataset.theme=winkeaSettings.theme;document.documentElement.lang=winkeaSettings.lang;const t=I18N[winkeaSettings.lang]||I18N.es;const q=(sel,v)=>{const e=document.querySelector(sel);if(e)e.textContent=v};
 q('.tag',t.tag);document.querySelector('#catalog .pageTitle').innerHTML=winkeaSettings.lang==='en'?'Vehicles':'Vehículos';document.querySelectorAll('.stat small').forEach((e,i)=>e.textContent=t.stats[i]);document.querySelectorAll('nav [data-tab] span').forEach((e,i)=>e.textContent=t.tabs[i]);
 document.getElementById('search').placeholder=t.search;const type=document.getElementById('type');type.options[0].text=t.all;type.options[1].text=t.car;type.options[2].text=t.bike;
