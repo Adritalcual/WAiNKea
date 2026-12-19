@@ -32,7 +32,7 @@ footer{text-align:center;color:var(--muted);padding:30px 12px;font-size:12px}
 #scanModal{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;z-index:60;padding:18px;overflow:auto}
 #scanModal .panel{max-width:560px;margin:24px auto}
 #scanImg{width:100%;border-radius:12px}
-.scanRes{display:block;width:100%;text-align:left;margin:6px 0}.sil{display:grid;place-items:center;font-size:52px;background:radial-gradient(circle at 50% 30%,rgba(0,212,255,.25),transparent 55%),radial-gradient(circle at 80% 90%,rgba(255,80,170,.25),transparent 55%),#0a0d16;color:#000;border:1px solid rgba(150,70,255,.45)}.sil span{filter:brightness(0) opacity(.75)}.sil small{font-size:11px;color:var(--muted);letter-spacing:2px}
+.scanRes{display:block;width:100%;text-align:left;margin:6px 0}#scanCandidates{margin:10px 0}#scanCandidates .scanCandidate{display:block;width:100%;text-align:left;margin:6px 0;padding:12px;border-radius:12px}.sil{display:grid;place-items:center;font-size:52px;background:radial-gradient(circle at 50% 30%,rgba(0,212,255,.25),transparent 55%),radial-gradient(circle at 80% 90%,rgba(255,80,170,.25),transparent 55%),#0a0d16;color:#000;border:1px solid rgba(150,70,255,.45)}.sil span{filter:brightness(0) opacity(.75)}.sil small{font-size:11px;color:var(--muted);letter-spacing:2px}
 #scanBtn:focus,#scanBtn:active{outline:none;box-shadow:0 8px 24px rgba(255,47,179,.55)}button{-webkit-tap-highlight-color:transparent}
 body{background:#030306!important;color:#fff!important}.vehicle,.card,section{background:#0d0812!important;border-color:var(--accent)!important;color:#fff!important}h1,h2,h3,p,span,button{color:#fff}.muted{color:#ddd!important}.chip.on{color:#e8ff00!important;border-color:#e8ff00!important;background:rgba(255,193,37,.12)}button.active{background:var(--accent)!important;color:#fff!important;border-color:var(--accent)!important}#scanBtn{background:var(--accent)!important}.bar i,.progress i{background:linear-gradient(90deg,var(--accent),#e8ff00)!important}
 .stat b,.stats b,.num{color:#fff!important;background:none!important;-webkit-text-fill-color:#fff!important}.bar i,.progress i{background:linear-gradient(90deg,#2b6cff,#7b2ff7,var(--accent),#ff7a3d,#e8ff00)!important}
@@ -230,9 +230,9 @@ body[data-theme="blanco"] .sil{border-color:rgba(255,255,255,.55)}
 <h2 id="settingsTitle">Ajustes</h2><div class="panel"><div class="row"><button id="soundToggle">🔊 Sonido de escaneo: encendido</button></div><p class="muted" id="themeLabel">Tema de colores</p><div class="settingsRow"><button data-theme-btn="rosa" class="active">Negro y rosa</button><button data-theme-btn="azul">Negro y azul</button><button data-theme-btn="rojo">Negro y rojo</button><button data-theme-btn="amarillo">Negro y amarillo</button><button data-theme-btn="naranja">Negro y naranja</button><button data-theme-btn="blanco">Negro y blanco</button><button data-theme-btn="verde">Negro y verde</button></div><p class="muted" id="langLabel">Idioma</p><div class="settingsRow"><button data-lang-btn="es" class="active">Español</button><button data-lang-btn="en">English</button></div></div>
 </section>
 
-<div id="scanModal"><div class="panel"><h2>¿Qué has cazado?</h2><img id="scanImg"><p class="muted">Busca el vehículo y la app lo guarda en su sitio, con su rareza y categoría. Si no sabes cuál es, guárdalo como avistamiento y ya lo identificamos. Evita que se lea la matrícula en la foto.</p><input id="scanSearch" placeholder="Marca, modelo o año…"><div id="scanResults"></div><hr><input id="scanName" placeholder="No está en el catálogo: escribe lo que sepas (ej. coche rojo clásico)"><div class="row"><button class="primary" id="scanUnknown">Guardar avistamiento</button><button id="scanCancel">Cancelar</button></div></div></div>
+<div id="scanModal"><div class="panel"><h2>¿Qué has cazado?</h2><img id="scanImg"><p class="muted" id="scanIntro">Con tu cuenta, WiNKea intenta reconocerlo solo. Confirma el modelo exacto o búscalo abajo. Evita que se lea la matrícula en la foto.</p><div id="scanCandidates" aria-live="polite"></div><input id="scanSearch" placeholder="Marca, modelo o año…"><div id="scanResults"></div><hr><input id="scanName" placeholder="No está en el catálogo: escribe lo que sepas (ej. coche rojo clásico)"><div class="row"><button class="primary" id="scanUnknown">Guardar avistamiento</button><button id="scanCancel">Cancelar</button></div></div></div>
 <div id="celebrate" class="celebrate" role="dialog" aria-modal="true"><div class="celebrateCard"><div id="celebrateKicker" class="metal">Nueva medalla</div><div class="celebrateDisc" id="celebrateMedal"></div><h2 id="celebrateTitle"></h2><div id="celebrateRank" class="metal"></div><p id="celebrateStats"></p><p id="celebrateNext" class="muted"></p><button class="primary" onclick="document.getElementById('celebrate').style.display='none'">Continuar</button></div></div>
-<footer>La grandeza nace de pequeños comienzos. · WiNKea v5.3 · 1753 coleccionables</footer><div id="overlay" onclick="this.style.display='none'"><div><img id="overlayImg"><p id="overlayTxt"></p><a id="downloadPhoto" class="btn primary" download="winkea-caza.jpg" onclick="event.stopPropagation()">⬇️ Guardar en galería</a><p class="muted">Toca fuera para cerrar</p></div></div>
+<footer>La grandeza nace de pequeños comienzos. · WiNKea v5.4 · 1753 coleccionables</footer><div id="overlay" onclick="this.style.display='none'"><div><img id="overlayImg"><p id="overlayTxt"></p><a id="downloadPhoto" class="btn primary" download="winkea-caza.jpg" onclick="event.stopPropagation()">⬇️ Guardar en galería</a><p class="muted">Toca fuera para cerrar</p></div></div>
 </main>
 <button id="scanBtn" aria-label="Escanear"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h1.2l1.6-2.2a1 1 0 0 1 .8-.4h5.8a1 1 0 0 1 .8.4L17.3 7h1.2A1.5 1.5 0 0 1 20 8.5v8A1.5 1.5 0 0 1 18.5 18h-13A1.5 1.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.5" r="3.2"/><circle cx="17.6" cy="9.6" r=".6" fill="currentColor"/></svg></button>
 <script>
@@ -413,7 +413,7 @@ let pendingPhoto="";
 function collectPhoto(x,photo){let first=!x.photo;if(first){x.photo=photo;x.photoOriginal=photo}else{x.displayPhoto=photo;if(!x.photoOriginal)x.photoOriginal=x.photo}if(!x.status||x.status==="Deseado")x.status="Visto";if(first&&!x.collectedXp){x.collectedXp=true;data.xp+=({"Común":10,"Poco común":25,"Raro":50,"Legendario":100}[x.rarity]||25);data.stats.dSeen++;data.stats.wSeen++}if(first){data.stats.dPhotos++;data.stats.wPhotos++}save()}
 window.identifySighting=id=>{let x=data.items.find(v=>v.id===id);if(!x)return;let q=prompt("Escribe marca y modelo exactos tal como salen en el catálogo (ej. SEAT Ibiza FR Mk5):");if(!q)return;let t=data.items.find(v=>v.brand!=="?"&&norm(v.brand+" "+v.model)===norm(q.trim()));if(!t){alert("No lo encuentro con ese nombre exacto. Búscalo en el catálogo y copia marca y modelo tal cual.");return}if(t.photo){alert("Esa carta ya tiene foto; el avistamiento se queda guardado por si es otra versión.");return}t.photo=x.photo;t.photoOriginal=x.photoOriginal||x.photo;t.displayPhoto=x.displayPhoto||"";t.status=x.status&&x.status!=="Deseado"?x.status:"Visto";t.fav=!!x.fav;t.driven=!!x.driven;t.collectedXp=true;if(!x.collectedXp)data.xp+=({"Común":10,"Poco común":25,"Raro":50,"Legendario":100}[t.rarity]||25);data.items=data.items.filter(v=>v.id!==id);save();alert("¡Identificado! Foto movida a "+t.brand+" "+t.model)};
 let audioCtx=null;function unlockAudio(){try{if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume()}catch(e){}}function scanSound(){if(localStorage.winkeaSoundOff==='1')return;try{unlockAudio();const C=audioCtx;if(!C)return;const play=()=>{const o=C.createOscillator(),g=C.createGain();o.type='sine';o.frequency.setValueAtTime(620,C.currentTime);o.frequency.exponentialRampToValueAtTime(1320,C.currentTime+.18);g.gain.setValueAtTime(.12,C.currentTime);g.gain.exponentialRampToValueAtTime(.001,C.currentTime+.28);o.connect(g);g.connect(C.destination);o.start();o.stop(C.currentTime+.3)};if(C.state==='suspended')C.resume().then(play);else play()}catch(e){}}
-document.getElementById("scanBtn")?.addEventListener("click",()=>{unlockAudio();let inp=document.createElement("input");inp.type="file";inp.accept="image/*";inp.capture="environment";inp.onchange=()=>{let file=inp.files[0];if(!file)return;let r=new FileReader();r.onload=()=>{let img=new Image();img.onload=()=>{let c=document.createElement("canvas"),scale=Math.min(1,900/img.width);c.width=img.width*scale;c.height=img.height*scale;c.getContext("2d").drawImage(img,0,0,c.width,c.height);pendingPhoto=c.toDataURL("image/jpeg",.72);document.getElementById("scanImg").src=pendingPhoto;scanSound();document.getElementById("scanModal").style.display="block";scanRender("")};img.src=r.result};r.readAsDataURL(file)};inp.click()});
+document.getElementById("scanBtn")?.addEventListener("click",()=>{unlockAudio();let inp=document.createElement("input");inp.type="file";inp.accept="image/*";inp.capture="environment";inp.onchange=()=>{let file=inp.files[0];if(!file)return;let r=new FileReader();r.onload=()=>{let img=new Image();img.onload=()=>{let c=document.createElement("canvas"),scale=Math.min(1,900/img.width);c.width=img.width*scale;c.height=img.height*scale;c.getContext("2d").drawImage(img,0,0,c.width,c.height);pendingPhoto=c.toDataURL("image/jpeg",.72);document.getElementById("scanImg").src=pendingPhoto;scanSound();document.getElementById("scanModal").style.display="block";scanRender("");if(window.winkeaAutoScan)window.winkeaAutoScan(pendingPhoto)};img.src=r.result};r.readAsDataURL(file)};inp.click()});
 function scanRender(q){let res=data.items.filter(x=>norm(x.brand+" "+x.model+" "+x.years).includes(norm(q))).slice(0,12);
 document.getElementById("scanResults").innerHTML=res.map(x=>`<button class="scanRes" onclick="scanPick(${x.id})">${esc(x.brand)} ${esc(x.model)} · ${esc(x.years)} · ${esc(x.rarity)} · ${esc(category(x))}</button>`).join("")||"<p class='muted'>Sin resultados. Guárdalo como avistamiento abajo.</p>"}
 document.getElementById("scanSearch").oninput=e=>scanRender(e.target.value);
@@ -426,7 +426,7 @@ document.getElementById("avatarFile").onchange=e=>{let file=e.target.files[0];if
 
 try{checkCelebration()}catch(e){}try{render()}catch(e){}
 
-/* WiNKea v5.3 · Supabase fase 1+2 (REST/Auth/Storage fetch, sin librería pesada).
+/* WiNKea v5.4 · Supabase fase 1+2 (REST/Auth/Storage fetch, sin librería pesada).
    Solo clave publicable. Con sesión, las fotos de caza se suben privadas al
    bucket "photos" tras recomprimir en canvas (sin EXIF/GPS); sin cuenta,
    todo sigue local igual que antes. */
@@ -762,6 +762,82 @@ $('cloudLogout').onclick=()=>busy(async()=>{try{await sbFetch('/auth/v1/logout',
 $('rankingRefresh').onclick=()=>loadRanking(true);
 document.querySelectorAll('nav [data-tab="profile"]').forEach(b=>b.addEventListener('click',()=>{paintCloud();loadRanking(false)}));
 window.addEventListener('online',()=>{processQueue()});
+
+/* ---------- Escaneo automático v5.4 ----------
+   Foto canvas (sin EXIF/GPS) -> Edge Function scan-vehicle (sesión obligatoria;
+   GEMINI_API_KEY solo como secreto en Supabase) -> 1-3 candidatos del catálogo
+   -> confirmación de un toque con scanPick. Sin cuenta/cuota/error: manual. */
+let autoScanSeq=0;
+const SCAN_TXT={
+es:{login:'Entra con tu cuenta en Perfil para el escaneo automático, o busca el modelo abajo.',loading:'🔎 Analizando foto…',quota:'Escaneo gratis agotado por hoy. Búscalo abajo.',error:'Escaneo no disponible ahora. Búscalo abajo.',none:'No lo tengo claro. Búscalo abajo o guárdalo por identificar.',is:'¿Es este? Toca para guardarlo en tu garaje.',or:'Si no es, búscalo abajo.'},
+en:{login:'Sign in from Profile for automatic scanning, or search for the model below.',loading:'🔎 Analysing photo…',quota:'Free scanning is used up for today. Search below.',error:'Scanning is not available right now. Search below.',none:'Not sure about this one. Search below or save it to identify later.',is:'Is this it? Tap to save it in your garage.',or:'If not, search below.'}};
+const scanT=()=>SCAN_TXT[document.documentElement.lang==='en'?'en':'es'];
+function scanTokens(v){return norm(v||'').split(/[^a-z0-9]+/).filter(Boolean)}
+function matchScanCandidates(candidates){
+ const found=new Map();
+ (Array.isArray(candidates)?candidates:[]).slice(0,3).forEach(c=>{
+  if(!c||typeof c!=='object')return;
+  const brand=norm(c.brand||''),modelTokens=scanTokens(c.model),extraTokens=[...scanTokens(c.generation),...scanTokens(c.version)];
+  if(!modelTokens.length)return;
+  data.items.forEach(x=>{
+   if(!x||x.brand==='?')return;
+   const hayTokens=new Set(scanTokens(x.brand+' '+x.model));
+   const modelHits=modelTokens.filter(t=>hayTokens.has(t)).length;
+   if(!modelHits)return;
+   let score=modelHits*14;
+   if(brand&&norm(x.brand)===brand)score+=42;
+   else if(brand&&hayTokens.has(brand))score+=16;
+   score+=extraTokens.filter(t=>hayTokens.has(t)).length*18;
+   if(c.type&&norm(x.type)===norm(c.type))score+=5;
+   else if(c.type)score-=18;
+   if(c.years&&norm(x.years||'')===norm(c.years))score+=10;
+   // Exige marca/modelo sólidos; la versión exacta la confirma la persona.
+   if(score<52)return;
+   const conf=Number(c.confidence)||0;
+   const prev=found.get(x.id);
+   if(!prev||score>prev.score)found.set(x.id,{x,score,confidence:conf>1?conf/100:conf});
+  });
+ });
+ return [...found.values()].sort((a,b)=>b.score-a.score||b.confidence-a.confidence).slice(0,3);
+}
+async function callScanVehicle(photo){
+ await ensureFresh();
+ const doFetch=()=>{const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),25000);
+  return fetch(SB_URL+'/functions/v1/scan-vehicle',{method:'POST',signal:ctrl.signal,
+   headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+session.access_token},
+   body:JSON.stringify({imageBase64:String(photo).split(',')[1]||'',mimeType:'image/jpeg'})})
+   .finally(()=>clearTimeout(timer))};
+ let res=await doFetch();
+ if(res.status===401){await refreshSession();res=await doFetch()}
+ return res;
+}
+window.winkeaAutoScan=async function(photo){
+ const box=$('scanCandidates');if(!box)return;
+ const seq=++autoScanSeq;const t=scanT();
+ const alive=()=>seq===autoScanSeq&&$('scanModal').style.display!=='none';
+ if(!session||!session.access_token){box.innerHTML='<p class="muted">'+esc(t.login)+'</p>';return}
+ if(!photo||!String(photo).includes(',')){box.innerHTML='<p class="muted">'+esc(t.error)+'</p>';return}
+ box.innerHTML='<p class="muted">'+esc(t.loading)+'</p>';
+ try{
+  const res=await callScanVehicle(photo);
+  if(!alive())return;
+  if(res.status===429){box.innerHTML='<p class="muted">'+esc(t.quota)+'</p>';return}
+  if(!res.ok)throw new Error('scan '+res.status);
+  const body=await res.json().catch(()=>({}));
+  if(!alive())return;
+  const matches=matchScanCandidates(body&&body.candidates);
+  if(!matches.length){box.innerHTML='<p class="muted">'+esc(t.none)+'</p>';return}
+  box.innerHTML='<p><b>'+esc(t.is)+'</b></p>'+matches.map(m=>{
+   const pct=m.confidence>0?' · '+Math.round(Math.min(1,m.confidence)*100)+'%':'';
+   return '<button class="primary scanCandidate" onclick="scanPick('+Number(m.x.id)+')">'+esc(m.x.brand)+' '+esc(m.x.model)+' · '+esc(m.x.years||'')+esc(pct)+'</button>';
+  }).join('')+'<p class="muted">'+esc(t.or)+'</p>';
+ }catch(e){
+  if(alive())box.innerHTML='<p class="muted">'+esc(t.error)+'</p>';
+ }
+};
+$('scanCancel').addEventListener('click',()=>{autoScanSeq++});
+window.__winkeaScan={matchScanCandidates,callScanVehicle};
+
 /* Ganchos para pruebas locales con mocks; sin claves ni datos sensibles. */
 window.__winkeaPhotos={cleanPhotoBlob,photoPathFor,hashPhoto,needsUpload,
  uploadPhotosFor,downloadPhotosFor,deletePhotos,enqueuePhotoUploads,vehicleKey,
@@ -774,8 +850,8 @@ const soundToggle=document.getElementById('soundToggle');function paintSound(){s
 /* Ajustes v3.2: tema e idioma persistentes, sin tocar wainkData */
 let winkeaSettings={theme:'rosa',lang:'es'};try{Object.assign(winkeaSettings,JSON.parse(localStorage.winkeaSettings||'{}'))}catch(e){}
 function saveSettings(){try{localStorage.winkeaSettings=JSON.stringify(winkeaSettings)}catch(e){}}
-const I18N={es:{tag:'TU MUNDO. TU GARAJE. TU COLECCIÓN.',stats:['Vehículos registrados','Experiencia XP','Nivel'],tabs:['Catálogo','Mi garaje','Misiones','Perfil','Ajustes'],search:'Buscar marca, modelo o año…',all:'Todos',car:'Coche',bike:'Moto',garage:'Mi garaje',garageSub:'Tu vitrina: coleccionados, propios, conducidos y deseados.',missions:'Misiones y recompensas',profile:'Tu perfil',nick:'Tu nombre o apodo',saveNick:'Guardar apodo',avatar:'📷 Foto de perfil',share:'Compartir mi medalla',own:'Mis coches propios',progress:'Progreso al siguiente nivel',export:'Exportar copia de seguridad',import:'Importar copia',reset:'Reiniciar progreso',sighting:'Añadir avistamiento',customName:'Marca y modelo',saveVehicle:'Guardar vehículo fotografiado',byType:'Tu colección por tipo',settings:'Ajustes',theme:'Tema de colores',themes:['Negro y rosa','Negro y azul','Negro y rojo','Negro y amarillo','Negro y naranja','Negro y blanco','Negro y verde'],lang:'Idioma',soundOn:'🔊 Sonido de escaneo: encendido',soundOff:'🔇 Sonido de escaneo: apagado',scanTitle:'¿Qué has cazado?',scanSearch:'Marca, modelo o año…',scanUnknown:'Guardar avistamiento',cancel:'Cancelar',footer:'La grandeza nace de pequeños comienzos. · WiNKea v5.3 · 1753 coleccionables'},
-en:{tag:'YOUR WORLD. YOUR GARAGE. YOUR COLLECTION.',stats:['Registered vehicles','Experience XP','Level'],tabs:['Catalogue','My garage','Missions','Profile','Settings'],search:'Search brand, model or year…',all:'All',car:'Car',bike:'Motorbike',garage:'My garage',garageSub:'Your showcase: collected, owned, driven and wanted.',missions:'Missions and rewards',profile:'Your profile',nick:'Your name or nickname',saveNick:'Save nickname',avatar:'📷 Profile photo',share:'Share my medal',own:'My own cars',progress:'Progress to next level',export:'Export backup',import:'Import backup',reset:'Reset progress',sighting:'Add sighting',customName:'Brand and model',saveVehicle:'Save photographed vehicle',byType:'Your collection by type',settings:'Settings',theme:'Colour theme',themes:['Black and pink','Black and blue','Black and red','Black and yellow','Black and orange','Black and white','Black and green'],lang:'Language',soundOn:'🔊 Scan sound: on',soundOff:'🔇 Scan sound: off',scanTitle:'What have you spotted?',scanSearch:'Brand, model or year…',scanUnknown:'Save sighting',cancel:'Cancel',footer:'Greatness comes from small beginnings. · WiNKea v5.3 · 1753 collectibles'}};
+const I18N={es:{tag:'TU MUNDO. TU GARAJE. TU COLECCIÓN.',stats:['Vehículos registrados','Experiencia XP','Nivel'],tabs:['Catálogo','Mi garaje','Misiones','Perfil','Ajustes'],search:'Buscar marca, modelo o año…',all:'Todos',car:'Coche',bike:'Moto',garage:'Mi garaje',garageSub:'Tu vitrina: coleccionados, propios, conducidos y deseados.',missions:'Misiones y recompensas',profile:'Tu perfil',nick:'Tu nombre o apodo',saveNick:'Guardar apodo',avatar:'📷 Foto de perfil',share:'Compartir mi medalla',own:'Mis coches propios',progress:'Progreso al siguiente nivel',export:'Exportar copia de seguridad',import:'Importar copia',reset:'Reiniciar progreso',sighting:'Añadir avistamiento',customName:'Marca y modelo',saveVehicle:'Guardar vehículo fotografiado',byType:'Tu colección por tipo',settings:'Ajustes',theme:'Tema de colores',themes:['Negro y rosa','Negro y azul','Negro y rojo','Negro y amarillo','Negro y naranja','Negro y blanco','Negro y verde'],lang:'Idioma',soundOn:'🔊 Sonido de escaneo: encendido',soundOff:'🔇 Sonido de escaneo: apagado',scanTitle:'¿Qué has cazado?',scanIntro:'Con tu cuenta, WiNKea intenta reconocerlo solo. Confirma el modelo exacto o búscalo abajo. Evita que se lea la matrícula en la foto.',scanSearch:'Marca, modelo o año…',scanUnknown:'Guardar avistamiento',cancel:'Cancelar',footer:'La grandeza nace de pequeños comienzos. · WiNKea v5.4 · 1753 coleccionables'},
+en:{tag:'YOUR WORLD. YOUR GARAGE. YOUR COLLECTION.',stats:['Registered vehicles','Experience XP','Level'],tabs:['Catalogue','My garage','Missions','Profile','Settings'],search:'Search brand, model or year…',all:'All',car:'Car',bike:'Motorbike',garage:'My garage',garageSub:'Your showcase: collected, owned, driven and wanted.',missions:'Missions and rewards',profile:'Your profile',nick:'Your name or nickname',saveNick:'Save nickname',avatar:'📷 Profile photo',share:'Share my medal',own:'My own cars',progress:'Progress to next level',export:'Export backup',import:'Import backup',reset:'Reset progress',sighting:'Add sighting',customName:'Brand and model',saveVehicle:'Save photographed vehicle',byType:'Your collection by type',settings:'Settings',theme:'Colour theme',themes:['Black and pink','Black and blue','Black and red','Black and yellow','Black and orange','Black and white','Black and green'],lang:'Language',soundOn:'🔊 Scan sound: on',soundOff:'🔇 Scan sound: off',scanTitle:'What have you spotted?',scanIntro:'With your account, WiNKea tries to recognise it automatically. Confirm the exact model or search below. Avoid showing a readable licence plate.',scanSearch:'Brand, model or year…',scanUnknown:'Save sighting',cancel:'Cancel',footer:'Greatness comes from small beginnings. · WiNKea v5.4 · 1753 collectibles'}};
 function applySettings(){document.body.dataset.theme=winkeaSettings.theme;document.documentElement.lang=winkeaSettings.lang;const t=I18N[winkeaSettings.lang]||I18N.es;const q=(sel,v)=>{const e=document.querySelector(sel);if(e)e.textContent=v};
 q('.tag',t.tag);document.querySelectorAll('.stat small').forEach((e,i)=>e.textContent=t.stats[i]);document.querySelectorAll('nav [data-tab]').forEach((e,i)=>e.textContent=t.tabs[i]);
 document.getElementById('search').placeholder=t.search;const type=document.getElementById('type');type.options[0].text=t.all;type.options[1].text=t.car;type.options[2].text=t.bike;
@@ -785,7 +861,7 @@ document.getElementById('customName').placeholder=t.customName;q('#addCustom',t.
 document.querySelectorAll('[data-theme-btn]').forEach((e,i)=>{e.textContent=t.themes[i];e.classList.toggle('active',e.dataset.themeBtn===winkeaSettings.theme)});
 document.querySelectorAll('[data-lang-btn]').forEach(e=>e.classList.toggle('active',e.dataset.langBtn===winkeaSettings.lang));
 soundToggle.textContent=localStorage.winkeaSoundOff==='1'?t.soundOff:t.soundOn;
-q('#scanModal h2',t.scanTitle);document.getElementById('scanSearch').placeholder=t.scanSearch;q('#scanUnknown',t.scanUnknown);q('#scanCancel',t.cancel);q('footer',t.footer);if(window.paintCloud)window.paintCloud()}
+q('#scanModal h2',t.scanTitle);q('#scanIntro',t.scanIntro);document.getElementById('scanSearch').placeholder=t.scanSearch;q('#scanUnknown',t.scanUnknown);q('#scanCancel',t.cancel);q('footer',t.footer);if(window.paintCloud)window.paintCloud()}
 document.querySelectorAll('[data-theme-btn]').forEach(e=>e.onclick=()=>{winkeaSettings.theme=e.dataset.themeBtn;saveSettings();applySettings()});
 document.querySelectorAll('[data-lang-btn]').forEach(e=>e.onclick=()=>{winkeaSettings.lang=e.dataset.langBtn;saveSettings();applySettings()});
 soundToggle.addEventListener('click',()=>setTimeout(applySettings,0));
