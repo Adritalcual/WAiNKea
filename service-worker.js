@@ -1,8 +1,8 @@
-// WiNKea v8.21: actualizaciones automáticas.
+// WiNKea v8.22: actualizaciones automáticas.
 // Red primero y sin caché HTTP para la app, para que una versión nueva
 // llegue al cerrar y abrir sin tener que recargar a mano.
 // La copia guardada solo se usa si no hay conexión.
-const CACHE_NAME = "winkea-v821";
+const CACHE_NAME = "winkea-v822";
 
 self.addEventListener("install", (event) => {
   self.skipWaiting();
