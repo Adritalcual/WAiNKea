@@ -1,4 +1,4 @@
-// WiNKea v8.32: Ranking encima de Cuenta y nube en Perfil.
+// WiNKea v8.33: título Insignias en blanco sin mini medalla.
 // Antes era "red primero" sin caché HTTP: cada apertura esperaba a
 // descargar todo el index.html antes de pintar (pantalla del logo varios
 // segundos con mala cobertura). Ahora se sirve la copia guardada al
@@ -7,7 +7,7 @@
 // instalarse y la página se recarga una vez al tomar el control, así que
 // las actualizaciones siguen llegando al cerrar y abrir. La copia
 // guardada también sirve sin conexión.
-const CACHE_NAME = "winkea-v832";
+const CACHE_NAME = "winkea-v833";
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
