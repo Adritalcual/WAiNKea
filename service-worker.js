@@ -1,4 +1,4 @@
-// WiNKea v8.35: mini medalla cerca del título Insignias.
+// WiNKea v8.36: insignia Primera caza 2027 y selector importar oculto.
 // Antes era "red primero" sin caché HTTP: cada apertura esperaba a
 // descargar todo el index.html antes de pintar (pantalla del logo varios
 // segundos con mala cobertura). Ahora se sirve la copia guardada al
@@ -7,7 +7,7 @@
 // instalarse y la página se recarga una vez al tomar el control, así que
 // las actualizaciones siguen llegando al cerrar y abrir. La copia
 // guardada también sirve sin conexión.
-const CACHE_NAME = "winkea-v835";
+const CACHE_NAME = "winkea-v836";
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
