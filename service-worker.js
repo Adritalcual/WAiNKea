@@ -7,7 +7,7 @@
 // instalarse y la página se recarga una vez al tomar el control, así que
 // las actualizaciones siguen llegando al cerrar y abrir. La copia
 // guardada también sirve sin conexión.
-const CACHE_NAME = "winkea-v836";
+const CACHE_NAME = "winkea-v837";
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
